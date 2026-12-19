@@ -607,6 +607,65 @@ img.ri{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.35em}
 #hud{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
 .screen{top:env(safe-area-inset-top,0px)!important}
 #toast{top:calc(76px + env(safe-area-inset-top,0px))}
+
+/* ===== hikâye sahnesi ===== */
+#story{position:absolute;inset:0;z-index:90;overflow:hidden;cursor:pointer}
+#story .st-bg{position:absolute;inset:0;background:linear-gradient(rgba(8,30,50,.25),rgba(8,30,50,.55) 55%,rgba(8,30,50,.85))}
+#story.in .st-bg{animation:fadein .3s}
+#story.out{animation:fadeout .26s forwards}
+#story .st-title{position:absolute;left:50%;top:calc(14% + env(safe-area-inset-top,0px));transform:translateX(-50%);white-space:nowrap;font-size:24px;color:#fff;-webkit-text-stroke:5px #8a1f63;paint-order:stroke fill;padding:10px 26px;background:url(a/fr_ribbon.webp) center/100% 100% no-repeat;animation:stpop .5s cubic-bezier(.3,1.6,.5,1)}
+#story .st-p{position:absolute;bottom:calc(158px + env(safe-area-inset-bottom,0px));width:min(46vw,210px);aspect-ratio:1;object-fit:contain;filter:brightness(.55) saturate(.7) drop-shadow(0 8px 10px rgba(0,0,0,.4));transition:filter .25s,transform .25s;transform:scale(.92)}
+#story .st-p.l{left:4%;border-radius:50%;animation:slideL .45s ease-out}
+#story .st-p.r{right:4%;animation:slideR .45s ease-out}
+#story .st-p.on{filter:brightness(1) drop-shadow(0 10px 12px rgba(0,0,0,.45));transform:scale(1.04)}
+#story .st-box{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-height:126px;border-radius:22px;background:linear-gradient(#fffaf0,#ffefcf);border:4px solid #fff;box-shadow:0 0 0 3px #b9773a,0 10px 24px rgba(0,0,0,.4);padding:26px 18px 26px;animation:stup .4s cubic-bezier(.3,1.4,.5,1)}
+#story .st-name{position:absolute;top:-18px;left:18px;font-size:18px;color:#fff;background:linear-gradient(#ff7ab8,#d6337f);border:3px solid #fff;border-radius:14px;padding:3px 14px;box-shadow:0 3px 0 #8f1f57}
+#story .st-name.r{left:auto;right:18px;background:linear-gradient(#5fd0ff,#1e8fd0);box-shadow:0 3px 0 #0b4c78}
+#story .st-text{font-size:17px;line-height:1.4;color:#4a2a12;font-weight:800}
+#story .st-next{position:absolute;right:16px;bottom:8px;font-size:12px;color:#b9773a;font-weight:800;animation:bob 1s infinite}
+#story .st-skip{position:absolute;top:calc(70px + env(safe-area-inset-top,0px));right:12px;background:rgba(0,0,0,.35);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:14px;padding:4px 12px;font-size:13px;font-weight:800}
+@keyframes fadein{from{opacity:0}}@keyframes fadeout{to{opacity:0}}
+@keyframes slideL{from{transform:translateX(-120%)}}@keyframes slideR{from{transform:translateX(120%)}}
+@keyframes stup{from{transform:translateY(120%)}}@keyframes stpop{from{transform:translateX(-50%) scale(.3)}}
+/* ===== öğretici ===== */
+#tut{position:absolute;inset:0;z-index:85;pointer-events:none}
+#tut .t-spot{position:fixed;border-radius:18px;box-shadow:0 0 0 200vmax rgba(6,24,40,.55),0 0 0 4px #ffe66d,0 0 22px 6px rgba(255,230,109,.9);transition:all .25s ease-out;animation:tglow 1.2s ease-in-out infinite}
+@keyframes tglow{50%{box-shadow:0 0 0 200vmax rgba(6,24,40,.55),0 0 0 6px #fff4b0,0 0 30px 10px rgba(255,230,109,1)}}
+#tut .t-hand{position:fixed;left:0;top:0;font-size:46px;line-height:1;margin:-6px 0 0 -14px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45));z-index:2}
+#tut .t-bub{position:fixed;left:12px;right:12px;display:flex;align-items:center;gap:10px;background:linear-gradient(#fffaf0,#ffefcf);border:3px solid #fff;box-shadow:0 0 0 3px #b9773a,0 8px 18px rgba(0,0,0,.35);border-radius:20px;padding:10px 12px;animation:stup .35s ease-out}
+#tut .t-bub img{width:58px;height:58px;border-radius:50%;flex:none}
+#tut .t-txt{flex:1;font-size:15px;line-height:1.35;color:#4a2a12;font-weight:800}
+#tut .t-txt b{color:#d6337f}
+#tut .t-skip{pointer-events:auto;align-self:flex-start;background:none;border:0;color:#b9773a;font-size:11px;font-weight:800;padding:2px}
+/* ===== efektler ===== */
+.sbrays{position:fixed;z-index:60;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,190,20,.85) 0deg 7deg,rgba(255,250,200,.9) 7deg 10deg,rgba(255,220,80,0) 10deg 24deg);filter:drop-shadow(0 0 6px rgba(255,170,0,.8));-webkit-mask:radial-gradient(circle,#000 18%,rgba(0,0,0,.6) 45%,transparent 70%);mask:radial-gradient(circle,#000 18%,rgba(0,0,0,.6) 45%,transparent 70%)}
+.sbflash{position:fixed;z-index:61;pointer-events:none;border-radius:50%;background:radial-gradient(#fff,rgba(255,250,210,.9) 35%,rgba(255,240,160,0) 70%)}
+.glit{position:fixed;z-index:63;pointer-events:none;line-height:1;text-shadow:0 0 6px currentColor,0 0 2px #fff;font-weight:900}
+.pill.spend{animation:spendp .9s ease-in-out}
+@keyframes spendp{0%,100%{transform:none}20%,60%{transform:scale(1.08)}40%{transform:scale(.96)}}
+.pill.spend #hudCoin{color:#ffd0d0}
+.bplot.working .bimg{animation:work .22s 4 ease-in-out}
+@keyframes work{0%,100%{transform:none}25%{transform:rotate(-3deg) translateY(-2px)}75%{transform:rotate(3deg) translateY(-2px)}}
+.bplot.built .bimg{animation:built2 .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes built2{0%{transform:scale(.5);filter:brightness(2.2)}55%{transform:scale(1.22);filter:brightness(1.4)}100%{transform:scale(1);filter:none}}
+.uplayer{position:absolute;inset:0;z-index:400;pointer-events:none}
+.uplayer .upb{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:2px;background:var(--go);color:#fff;border:2px solid #fff;border-radius:12px;padding:1px 7px;font-size:13px;box-shadow:0 2px 0 var(--go-d),0 2px 6px rgba(0,0,0,.3);animation:bob 1.6s infinite;white-space:nowrap;font-weight:800}
+.uplayer .upb.cant{background:#9a8a78;box-shadow:0 2px 0 #6c5f51;animation:none}
+.bplot .up .ri,.uplayer .upb .ri{width:15px;height:15px}
+.order.thanks .who{animation:hop .45s ease-in-out 2}
+@keyframes hop{50%{transform:translateY(-14px) scale(1.06)}}
+.order.thanks .box{animation:thx .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thx{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.order .thxb{position:absolute;top:-2px;left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;background:#fff;color:#d6337f;font-weight:900;font-size:12px;border-radius:12px;padding:3px 9px;box-shadow:0 2px 0 rgba(0,0,0,.2);animation:thxb .35s cubic-bezier(.3,1.6,.5,1)}
+.order .thxb::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes thxb{from{transform:translateX(-50%) scale(.2)}}
+.frl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.frl .fr{display:flex;flex-direction:column;align-items:center;width:58px}
+.frl .fr img{width:48px;height:48px;object-fit:contain;filter:grayscale(1) brightness(.35) opacity(.6)}
+.frl .fr.on img{filter:none}
+.frl .fr small{font-size:9px;color:#7b5a3a;text-align:center;line-height:1.1;font-weight:800}
+.btn .ri{width:1.15em;height:1.15em;vertical-align:-.2em}
+.fly,.confetti{left:0;top:0}
 </style>
 
 <div id="app">
@@ -678,6 +737,8 @@ img.ri{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.35em}
   </section>
 
   <div id="modal"></div>
+  <div id="story" hidden></div>
+  <div id="tut" hidden><div class="t-spot"></div><div class="t-hand">👆</div><div class="t-bub"><img src="a/av_4.webp" alt=""><div class="t-txt"></div><button class="t-skip" data-act="tutSkip">Skip</button></div></div>
   <div id="toast"></div>
 </div>
 
@@ -997,7 +1058,7 @@ function fresh(){
     disc:{},bld:{},stars:0,starRounds:0,
     pass:{keys:0,claimed:{},vip:false},weekly:{w:weekId(),c:{},claimed:{},mclaimed:{},days:[]},
     tourn:{w:weekId(),score:0},album:{cards:{},pk:{1:1},claimed:{}},
-    daily:{last:-1,streak:0},offerSeen:-1,sound:true,id:Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12)};
+    daily:{last:-1,streak:0},offerSeen:-1,sound:true,tut:0,id:Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12)};
   b.forEach(it=>{if(it) markDisc(s,it,true)});
   for(let k=0;k<5;k++) s.orders.push(makeOrder(s,k===0));
   return s;
@@ -1033,7 +1094,7 @@ function beep(f=520,d=.09,type='triangle',v=.08){ if(!S||!S.sound) return; try{A
 const SFX0={merge:()=>{beep(520);setTimeout(()=>beep(780),70)},spawn:()=>beep(380,.06),coin:()=>beep(990,.07,'square',.04),nope:()=>beep(160,.12,'sawtooth',.05),up:()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.15),i*110))}};
 /* ---------------- iOS UYGULAMASI (yalnızca App Store sürümünde çalışır) ----------------
    Titreşim, yerel hatırlatmalar, Game Center sıralaması. Tarayıcıda hepsi sessizce devre dışı. */
-const APP_VER='1.0';
+const APP_VER='1.1';
 const NATIVE=(()=>{const C=window.Capacitor, app=!!(C&&C.isNativePlatform&&C.isNativePlatform());
   const P=n=>{try{return app&&C.registerPlugin?C.registerPlugin(n):null}catch(e){return null}};
   return {app,hap:P('Haptics'),ln:P('LocalNotifications'),gcP:P('GameCenter'),gc:false};})();
@@ -1094,7 +1155,8 @@ function placeItem(it, near=Math.floor(N/2)){ const i=emptyNear(near); if(i>=0){
 /* HUD sayıları: artışta uçan ikonlar varınca sayarak yükselir ve kutucuk zıplar */
 const shownN={};
 function rollNum(id,val){const el=$('#'+id), from=shownN[id]; if(val===from) return; shownN[id]=val;
-  if(from==null||val<from||!el.offsetParent){el.textContent=fmtN(val);return;}
+  if(from==null||!el.offsetParent){el.textContent=fmtN(val);return;}
+  if(val<from){ const t0=performance.now(), dur=700; const st=t=>{ if(shownN[id]!==val) return; const q=Math.min(1,(t-t0)/dur); el.textContent=fmtN(Math.round(from+(val-from)*(1-Math.pow(1-q,2)))); if(q<1) requestAnimationFrame(st); }; requestAnimationFrame(st); return; }
   const pill=el.closest('.pill'); setTimeout(()=>{pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');},520);
   const t0=performance.now(), delay=450, dur=650;
   const step=t=>{ if(shownN[id]!==val) return; const q=Math.min(1,Math.max(0,(t-t0-delay)/dur)); el.textContent=fmtN(from+(val-from)*(1-Math.pow(1-q,3))); if(q<1) requestAnimationFrame(step); };
@@ -1135,7 +1197,7 @@ function renderHUD(){
 let screen='town';
 function show(name){ if(name!=='game'){ const sh=document.getElementById('invSheet'); if(sh) sh.hidden=true; } screen=name; $('#town').hidden=name!=='town'; $('#game').hidden=name!=='game'; sel=null;
   const sc=$('#'+name); if(sc){ sc.classList.remove('enter'); void sc.offsetWidth; sc.classList.add('enter'); }
-  if(name==='town') renderTown(); else {setMult(); renderOrders(); sizeBoard(); renderBoard(); renderInfo(); setTimeout(()=>{ if(screen==='game'&&!drag) sizeBoard(); },400);} renderHUD();}
+  if(name==='town'){ renderTown(); setTimeout(storyChapterCheck,700); } else {setMult(); renderOrders(); sizeBoard(); renderBoard(); renderInfo(); setTimeout(()=>{ if(screen==='game'&&!drag) sizeBoard(); },400);} renderHUD();}
 
 /* ---------------- KASABA ---------------- */
 function bLevel(aid,bid){return S.bld[aid+'.'+bid]||0;}
@@ -1145,7 +1207,7 @@ function renderTown(){
     return `<button class="bplot ${locked?'locked':''} ${locked&&b.req===nextReq?'next':''}" style="left:${b.pos[0]}%;top:${b.pos[1]}%;z-index:${Math.round(b.pos[1])}" data-act="building" data-a="${b.a}" data-b="${b.id}" id="plot-${b.a}-${b.id}" aria-label="${b.n}">
       ${BIMG(b.a,b.id,lv)}
       ${locked?`<span class="cloud"></span><span class="lockb">${IMG('ui_lock','ri')}Lv. ${b.req}</span>`
-        :`${lv<3?`<span class="up ${can?'':'cant'}">${can?'⬆':'🔒'} ${fmtN(b.cost[lv])}</span>`:''}<span class="tag">${b.n}</span><span class="stars">${'⭐'.repeat(lv)}${'☆'.repeat(3-lv)}</span>`}</button>`}).join('');
+        :`${lv<3?`<span class="up ${can?'':'cant'}">${can?'⬆':'🔒'} ${fmtN(b.cost[lv])}${IMG('coin_1','ri')}</span>`:''}<span class="tag">${b.n}</span><span class="stars">${'⭐'.repeat(lv)}${'☆'.repeat(3-lv)}</span>`}</button>`}).join('');
   const m=$('#map');
   // kilitli bölgelerin üstünde bulut kümesi (Travel Town gibi)
   const fogs=AREAS.filter(a=>Math.min(...a.b.map(b=>b.req))>S.lvl).map(a=>{ const xs=a.b.map(b=>b.pos[0]), ys=a.b.map(b=>b.pos[1]);
@@ -1155,7 +1217,7 @@ function renderTown(){
     return out.join('')+`<span class="alock" style="left:${(x0+x1)/2}%;top:${(y0+y1)/2}%">${IMG('ui_lock','ri')}<b>${a.n}</b><small>Level ${req}</small></span>`; }).join('');
   m.innerHTML=`<div class="bigmap" id="bigmap">${plots}${fogs}</div><div class="zoomctl"><button data-act="mapZoom" data-z="1.25">+</button><button data-act="mapZoom" data-z="0.8">−</button></div>`;
   let tv=$('#townval'); if(!tv){ tv=document.createElement('div'); tv.id='townval'; tv.className='townval disp'; $('#town').appendChild(tv); } tv.textContent=`Cape Cove · Value ${val}/${all.length*3}`;
-  mapInit();
+  mapInit(); upLayer();
   requestAnimationFrame(()=>{ if(MV.init){ mapApply(); return; }
     const op=all.filter(b=>b.req<=S.lvl), cx=op.reduce((s,b)=>s+b.pos[0],0)/op.length, cy=op.reduce((s,b)=>s+b.pos[1],0)/op.length;
     MV.z=1; mapCenter(cx,cy); MV.init=1; });
@@ -1166,8 +1228,16 @@ function mapBase(){ const m=$('#map'); return Math.max(m.clientWidth*2.4, 900); 
 function mapLimits(){ const m=$('#map'), W=mapBase(), H=W*1536/1024, minZ=Math.max(m.clientWidth/W, m.clientHeight/H); return {W,H,minZ,maxZ:2.6}; }
 function mapApply(){ const m=$('#map'), bm=$('#bigmap'); if(!bm) return; const {W,H,minZ,maxZ}=mapLimits();
   MV.z=Math.min(maxZ,Math.max(minZ,MV.z)); const sw=W*MV.z, sh=H*MV.z;
-  MV.x=Math.min(0,Math.max(m.clientWidth-sw,MV.x)); MV.y=Math.min(0,Math.max(m.clientHeight-sh,MV.y));
+  const P=mapPad(); MV.x=Math.min(P.l,Math.max(m.clientWidth-sw-P.r,MV.x)); MV.y=Math.min(P.t,Math.max(m.clientHeight-sh-P.b,MV.y));
   bm.style.width=W+'px'; bm.style.transform=`translate(${MV.x}px,${MV.y}px) scale(${MV.z})`; bm.style.setProperty('--iz',1/MV.z); }
+/* yükseltme rozetlerini bulutların ve komşu binaların üstüne taşı */
+function upLayer(){ const bm=$('#bigmap'); if(!bm) return; const L=document.createElement('div'); L.className='uplayer'; bm.appendChild(L);
+  requestAnimationFrame(()=>bm.querySelectorAll('.bplot .up').forEach(u=>{ const p=u.closest('.bplot'); const x=p.offsetLeft-p.offsetWidth/2+u.offsetLeft, y=p.offsetTop-p.offsetHeight+u.offsetTop;
+    const c=document.createElement('button'); c.className=u.className+' upb'; c.innerHTML=u.innerHTML; c.dataset.act='building'; c.dataset.a=p.dataset.a; c.dataset.b=p.dataset.b; c.setAttribute('aria-label',p.getAttribute('aria-label'));
+    c.style.left=(x/bm.offsetWidth*100)+'%'; c.style.top=(y/bm.offsetHeight*100)+'%'; L.appendChild(c); u.style.visibility='hidden'; })); }
+function mapPad(){ const m=$('#map'), mr=m.getBoundingClientRect(), g=s=>{const e=$(s); return e&&e.offsetParent!==null?e.getBoundingClientRect():null;};
+  const l=g('#town .side.l'), r=g('#town .side.r'), n=g('#nav'), tv=g('#townval');
+  return {l:l?Math.max(0,l.right-mr.left+6):0, r:r?Math.max(0,mr.right-r.left+6):0, t:tv?Math.max(0,tv.bottom-mr.top+4):0, b:n?Math.max(0,mr.bottom-n.top):0}; }
 function mapCenter(px,py){ const m=$('#map'), {W,H}=mapLimits(); MV.x=m.clientWidth/2-W*MV.z*px/100; MV.y=m.clientHeight/2-H*MV.z*py/100; mapApply(); }
 function mapZoomAt(f,cx,cy){ const ox=(cx-MV.x)/MV.z, oy=(cy-MV.y)/MV.z; MV.z*=f; const {minZ,maxZ}=mapLimits(); MV.z=Math.min(maxZ,Math.max(minZ,MV.z)); MV.x=cx-ox*MV.z; MV.y=cy-oy*MV.z; mapApply(); }
 let mapDrag=false;
@@ -1191,16 +1261,23 @@ function openBuilding(d){
   modal(b.n,`<div class="arrow">${bi(lv)}<i>➜</i>${bi(lv+1)}</div>
     <p class="center">${['Repair this run-down building.','Make the building prettier.','Add the finishing touches!'][lv]}</p>
     <div class="row" style="justify-content:center;margin:8px 0">${rchip({t:'xp',n:5*(lv+1)})}${lv===2?rchip({t:'gem',n:5}):''}</div>
-    <div class="center"><button class="btn ${can?'':'blue'}" data-act="doBuild" data-a="${a.id}" data-b="${b.id}">${can?`Upgrade ${fmtN(cost)}🪙`:`Need ${fmtN(cost-S.coins)}🪙 more — Play`}</button></div>`);
+    <div class="center"><button class="btn ${can?'':'blue'}" data-act="doBuild" data-a="${a.id}" data-b="${b.id}">${can?`Upgrade ${fmtN(cost)} ${RICON.coin}`:`Need ${fmtN(cost-S.coins)} ${RICON.coin} more — Play`}</button></div>`);
 }
 function doBuild(d){
   const a=AREAS.find(x=>x.id===d.a), b=a.b.find(x=>x.id===d.b), key=a.id+'.'+b.id, lv=bLevel(a.id,b.id), cost=b.cost[lv];
   if(S.lvl<b.req) return closeModal();
-  if(S.coins<cost){closeModal(); show('game'); toast('Complete orders to earn coins! 🪙'); return;}
-  S.coins-=cost; S.bld[key]=lv+1; wk('build'); SFX.up(); closeModal(); renderTown();
-  const el=$(`#plot-${a.id}-${b.id}`); if(el){el.classList.add('built'); puffAt(el,9); setTimeout(()=>confetti(el,20),250); mapCenter(b.pos[0],b.pos[1]-4);}
-  if(lv+1===3) grant({t:'gem',n:5},el);
-  grant({t:'xp',n:5*(lv+1)},el); save();
+  if(S.coins<cost){closeModal(); show('game'); toast(`Complete orders to earn coins! ${RICON.coin}`); return;}
+  if(doBuild.busy) return; doBuild.busy=1;
+  S.coins-=cost; closeModal(); renderHUD(); save(); mapCenter(b.pos[0],b.pos[1]-4);
+  const el0=$(`#plot-${a.id}-${b.id}`), hc=$('#hud-coin'); hc&&hc.classList.add('spend');
+  coinSpendFly(hc,el0,Math.min(10,3+Math.round(cost/90))); el0&&el0.classList.add('working');
+  setTimeout(()=>{ el0&&puffAt(el0,8); },650);
+  setTimeout(()=>{ hc&&hc.classList.remove('spend'); doBuild.busy=0;
+    S.bld[key]=lv+1; wk('build'); SFX.up(); renderTown();
+    const el=$(`#plot-${a.id}-${b.id}`); if(el){ el.classList.add('built'); puffAt(el,10); sparkleBurst(el,{big:lv+1===3}); setTimeout(()=>confetti(el,lv+1===3?30:18),220); floatText(el,'⭐'.repeat(lv+1)); }
+    if(lv+1===3) grant({t:'gem',n:5},el);
+    grant({t:'xp',n:5*(lv+1)},el); save(); storyAfterBuild(key,lv+1,el);
+  },1050);
 }
 
 /* ---------------- TAHTA ---------------- */
@@ -1265,7 +1342,7 @@ function produce(i){
   const M=S.mult||1; if(S.energy<M){SFX.nope(); openNoEnergy(); return;}   // x1/x2/x4: dokunuş başına 1/2/4 enerji
   const t=emptyNear(i); if(t<0){toast('Board full! Sell an item or put it in storage.'); SFX.nope(); flashNope(i); return;}
   S.energy-=M; AS().e+=M; wk('energy',M); it.ch--; if(it.ch<=0){ it.cd=now()+GEN_REST[it.l]; toast(`${itemOf(it)[0]} is tired and resting 💤`); }
-  let out; if(Math.random()<.012) out={c:'coin',l:1};   // üretimden enerji damlası çıkmaz
+  let out; if(tutOn()) out={c:CHAINS[it.c].makes,l:1}; else if(Math.random()<.012) out={c:'coin',l:1};   // üretimden enerji damlası çıkmaz
   else {const dist=GEN_DIST[it.l]; let x=Math.random(),l=1; for(let k=0;k<dist.length;k++){ if(x<dist[k]){l=k+1;break;} x-=dist[k]; } const mc=CHAINS[it.c].makes; out={c:mc,l:Math.min(maxL(mc),l+Math.log2(M))}; out=assistBias(out);}   // x2: +1 seviye, x4: +2 seviye
   S.board[t]=out; if(markDisc(S,out)) discovered(out);
   SFX.spawn(); renderBoard({spawn:t,from:i}); boardEl().children[i]?.classList.add('squash'); renderInfo(); renderOrders(); renderHUD(); save();
@@ -1274,7 +1351,7 @@ function setMult(){ const b=$('#multBtn'); if(!b) return; const M=S.mult||1; b.q
 function openChest(i){
   S.board[i]=null; sel=null; const pool=S.unlocked.slice(-ORDER_WINDOW); let n=3+rnd(2), outs=[];
   for(let k=0;k<n;k++){const t=emptyNear(i); const it=Math.random()<.08?{c:pick(['coin','energy']),l:1}:{c:pick(pool),l:1+rnd(2)}; if(t<0){placeItem(it);continue;} S.board[t]=it; markDisc(S,it); outs.push(t);}
-  SFX.up(); renderBoard(); mergeFX(i); puffAt(boardEl().children[i],5); outs.forEach((t,k)=>arcSpawn(i,t,90+k*80)); renderInfo(); renderOrders(); save();
+  SFX.up(); const cell=boardEl().children[i]; giftOpenFX(cell); renderBoard(); mergeFX(i); puffAt(boardEl().children[i],5); outs.forEach((t,k)=>arcSpawn(i,t,380+k*90)); renderInfo(); renderOrders(); save();
 }
 function flashNope(i){const el=boardEl().children[i]; if(el){el.classList.add('nope'); setTimeout(()=>el.classList.remove('nope'),400);} }
 function drop(a,b){
@@ -1346,7 +1423,7 @@ function renderInfo(){
   const C=CHAINS[it.c], [nm]=itemOf(it), mx=it.l>=maxL(it.c); let desc, btns='';
   if(it.lock) desc='Caged. Drag a matching item onto it to unlock.';
   else if(C.kind==='gen'){ genReady(it); desc= it.ch>0?`Tap to make ${CHAINS[C.makes].n.toLowerCase()} (${S.mult||1}⚡). Left: ${it.ch}`:`Resting: ${fmtT((it.cd-now())/1000)}`; if(!mx) desc+=' · Merge to power it up.'; }
-  else if(C.kind==='coin') desc=`Tap again to collect: +${C.val[it.l-1]}🪙`;
+  else if(C.kind==='coin') desc=`Tap again to collect: +${C.val[it.l-1]}${RICON.coin}`;
   else if(C.kind==='energy') desc=`Tap again to collect: +${C.val[it.l-1]}⚡`;
   else if(C.kind==='chest') desc='Tap again to open!';
   else desc= mx?'This item is max level.':`Merge to make: ${CHAINS[it.c].it[it.l][0]}.`;
@@ -1427,7 +1504,7 @@ function renderOrders(){
   const readyIds=list.filter(x=>x.ok).map(x=>x.o.id).join(','), newReady=list.some(x=>x.ok&&!(renderOrders.ready||'').split(',').includes(x.o.id)); renderOrders.ready=readyIds;
   if(newReady) requestAnimationFrame(()=>$('#topstrip').scrollTo({left:0}));
   $('#orders').innerHTML=list.map(({o,oi})=>{const st=needStatus(o,m), ok=st.every(Boolean);
-    return `<div class="order ${ok?'ready':''} ${o.fresh?'new':''} ${o.leaving?'done':''}" id="ord-${o.id}"><span class="who">${o.wi!=null?IMG('ch_'+o.wi):o.who}</span>
+    return `<div class="order ${ok?'ready':''} ${o.fresh?'new':''} ${o.thx?'thanks':''}" id="ord-${o.id}"><span class="who">${o.wi!=null?IMG('ch_'+o.wi):o.who}</span>${o.thx?`<span class="thxb">${o.thx}</span>`:''}
       <div class="box"><div class="need">${o.need.map((n,k)=>`<button class="ni ${st[k]?'ok':''}" data-act="chainInfo" data-c="${n.c}" data-l="${n.l}" data-want="1" aria-label="${CHAINS[n.c].it[n.l-1][0]}">${itemImg(n)}</button>`).join('')}</div>
       <div class="rw"><span>${RICON.coin}${o.coins}</span><span>${RICON.xp}${o.xp}</span>${o.star?`<span>${RICON.star}1</span>`:''}</div>${ok?`<button class="give" data-act="deliver" data-o="${oi}">GIVE</button>`:''}</div></div>`}).join('');
   S.orders.forEach(o=>delete o.fresh);
@@ -1438,11 +1515,13 @@ function deliver(oi){
   o.need.forEach(n=>{const i=S.board.findIndex((it,j)=>it&&!it.lock&&!S.fog[j]&&it.c===n.c&&it.l===n.l); if(i>=0){ if(sel===i) sel=null; srcs.push([boardEl().children[i],itemImg(S.board[i])]); S.board[i]=null; }});
   // 1) eşyalar tahtadan sipariş kartına uçar  2) kart parlar, ödüller HUD'a akar  3) kart çıkar, yenisi gelir
   srcs.forEach(([c,html],k)=>flyItem(c,box,html,k*90,Math.min(56,c.getBoundingClientRect().width)));
-  setTimeout(()=>{ if(box) mergeFX0(box); floatText(box,`+${o.coins}${RICON.coin}`); grant({t:'coin',n:o.coins},box); grant({t:'xp',n:o.xp},box); if(o.star) grant({t:'star',n:1},box); renderHUD(); },520+srcs.length*90);
-  S.pass.keys+=8; wk('orders'); setTimeout(gcPush,2000); rollDay(); S.dt.pts+=ORDER_PTS; S.tourn.score+=o.need.reduce((a,n)=>a+10+n.l*5,0);
-  setTimeout(()=>{ $('#ord-'+o.id)?.classList.add('done'); },900);
+  const tArr=520+srcs.length*90;
+  setTimeout(()=>{ o.thx=pick(['Thank you!','Perfect!','Yummy!','You\'re the best!','Wonderful!','Just what I needed!']); renderOrders(); const b2=$('#ord-'+o.id)?.querySelector('.box')||box;
+    if(b2){ mergeFX0(b2); sparkleBurst(b2); confetti(b2,14); } floatText(b2,`+${o.coins}${RICON.coin}`); grant({t:'coin',n:o.coins},b2); grant({t:'xp',n:o.xp},b2); if(o.star) grant({t:'star',n:1},b2); renderHUD(); },tArr);
+  S.tutGive=true; S.pass.keys+=8; wk('orders'); setTimeout(gcPush,2000); rollDay(); S.dt.pts+=ORDER_PTS; S.tourn.score+=o.need.reduce((a,n)=>a+10+n.l*5,0);
+  setTimeout(()=>{ $('#ord-'+o.id)?.classList.add('done'); },tArr+900);
   const aLv=assistLevel(); assistDelivered();
-  setTimeout(()=>{const k=S.orders.indexOf(o); const no=makeOrder(S,aLv>=1&&Math.random()<(aLv===2?.6:.35),o); no.fresh=1; if(k>=0) S.orders.splice(k,1,no); renderOrders(); save();},1400);
+  setTimeout(()=>{const k=S.orders.indexOf(o); const no=makeOrder(S,aLv>=1&&Math.random()<(aLv===2?.6:.35),o); no.fresh=1; if(k>=0) S.orders.splice(k,1,no); renderOrders(); save();},tArr+1400);
   renderBoard(); renderInfo(); save();
 }
 
@@ -1573,7 +1652,7 @@ function closeInv(){ const sh=$('#invSheet'); if(sh&&!sh.hidden){ sh.hidden=true
 function fromInv(d){ invLists(); const L=S[d.list||'inv'], it=L[+d.k]; if(!it) return; const i=emptyNear(31); if(i<0){toast('Board full!'); return;}
   L.splice(+d.k,1); S.board[i]=it; markDisc(S,it); renderBoard({pop:i}); renderOrders(); save(); openInventory(); }
 function expandInv(){const cost=invCost(); if(S.invSize>=INV_MAX) return; if(S.gems<cost){toast('Not enough gems 💎'); return gemHint();} S.gems-=cost; S.invSize++; renderHUD(); save(); SFX.up(); openInventory();}
-function buyBack(d){ const x=S.sold[+d.k]; if(!x) return; if(S.coins<x.v){toast('Not enough coins 🪙'); return;} const i=emptyNear(31); if(i<0){toast('Board full!'); return;}
+function buyBack(d){ const x=S.sold[+d.k]; if(!x) return; if(S.coins<x.v){toast(`Not enough coins ${RICON.coin}`); return;} const i=emptyNear(31); if(i<0){toast('Board full!'); return;}
   S.coins-=x.v; S.sold.splice(+d.k,1); S.board[i]=x.it; renderBoard({pop:i}); renderOrders(); renderHUD(); save(); openInventory(); }
 function openCollection(d={}){
   const chains=Object.keys(CHAINS), cur=d.c||chains[0];
@@ -1777,6 +1856,7 @@ function openStars(){
 }
 function openProfile(){
   modal('Profile',`<div class="center"><span class="bigemo">${IMG('av_'+S.av)}</span><b style="font-size:18px">${S.name}</b><div style="font-size:12px;color:#7b5a3a">Level ${S.lvl} · ${S.xp}/${xpNeed(S.lvl)} ✨</div></div>
+    <h4>Friends (${friendsList().length}/${Object.keys(CAST).length-1})</h4><div class="frl">${Object.keys(CAST).filter(k=>k!=='nalu').map(k=>{const on=friendsList().includes(k); return `<span class="fr ${on?'on':''}">${on?IMG(CAST[k][1]):IMG(CAST[k][1])}<small>${on?CAST[k][0]:'???'}</small></span>`}).join('')}</div>
     <h4>Name</h4><input id="nameIn" class="field" maxlength="16" value="${S.name.replace(/"/g,'')}" aria-label="Player name">
     <h4>Avatar</h4><div class="avs">${AVATARS.map((a,k)=>`<button class="${k===S.av?'on':''}" data-act="setAv" data-a="${k}" aria-label="Avatar ${k+1}">${IMG('av_'+k)}</button>`).join('')}</div>
     <h4>Settings</h4><div class="card row" style="justify-content:space-between"><span>🔊 Sound effects</span><button class="switch ${S.sound?'on':''}" data-act="toggleSound" aria-label="Sound"></button></div>
@@ -1789,6 +1869,7 @@ function openProfile(){
 
 /* ---------------- AKSİYONLAR ---------------- */
 const ACT = {
+  tutSkip:()=>{ if(tutOn()){ S.tut=TUT.length; save(); $('#tut').hidden=true; tutEnd(); } },
   dbgTap:()=>{ ACT.dbgTap.n=(ACT.dbgTap.n||0)+1; if(ACT.dbgTap.n>=3){ ACT.dbgTap.n=0; S.dbg=!S.dbg; save(); openProfile(); } },
   dbgStuck:()=>{ AS().e+=60; AS().dry++; save(); openProfile(); },
   dbgReset:()=>{ S.as=null; AS(); save(); openProfile(); },
@@ -1852,9 +1933,195 @@ setInterval(()=>{ if(!S||$('#hud').hidden) return; tickEnergy(); renderHUD();
 const onResize=()=>{ if(screen==='game'){sizeBoard();} else document.documentElement.style.setProperty('--cell',cellGuess()+'px'); };
 addEventListener('resize',onResize); try{ window.visualViewport&&visualViewport.addEventListener('resize',onResize); }catch(_){}
 
+/* ---------------- HİKÂYE: Sörfçü Nalu ----------------
+   Fırtına sonrası harap olmuş Cape Cove'a gelen sörfçü Nalu kasabayı onarır.
+   Her bina ilk onarımda sakinini tanıştırır (meet), 3 yıldız olunca o kişi arkadaş olur ve yardım eder (friend). */
+const CAST={nalu:['Nalu','av_4'],shelly:['Shelly','av_9'],mango:['Mango','av_7'],rusty:['Rusty','av_8'],tom:['Fisher Tom','ch_6'],ava:['Chef Ava','ch_0'],leo:['Gardener Leo','ch_1'],
+  rose:['Granny Rose','ch_2'],sam:['Handy Sam','ch_3'],kai:['Captain Kai','ch_4'],mia:['Painter Mia','ch_5'],lily:['Officer Lily','ch_7'],ruby:['Ruby','av_1'],marco:['Marco','av_2'],zoe:['Zoe','av_3'],bruno:['Chef Bruno','av_5']};
+const STORY_INTRO=[['nalu','Whoa… what a ride! The storm carried my board all the way to Cape Cove.'],
+  ['nalu','This used to be the best surf town on the coast. Now look at it… broken roofs everywhere.'],
+  ['shelly','Psst! Down here, surfer! I\'m Shelly. Everyone left after the storm… but they\'d come back if someone fixed things up!'],
+  ['nalu','Then that\'s my next wave to ride. Let\'s bring Cape Cove back — and throw the biggest Surf Festival ever!'],
+  ['shelly','Merge things on the board, fill orders, earn coins. Coins fix houses. Come on, I\'ll show you!']];
+const CHAPTERS={
+  sehir:[['ruby','To hold the Surf Festival we need a permit from the Town Hall… and the town is a mess too.'],['nalu','Then we fix the town. One house at a time!']],
+  koy:[['bruno','A festival needs food, and good food comes from the village farms!'],['nalu','Next stop: the village. Let\'s get those farms growing!']],
+  luna:[['zoe','What\'s a festival without rides? The old funfair is just over the hill!'],['nalu','Ferris wheels and roller coasters? I\'m in!']],
+  orman:[['rose','The old map says the legendary surfboard wood grows deep in the forest.'],['rusty','Follow me! I know every trail in these woods.']],
+  dag:[['kai','The finest board needs the finest shaping hut… way up on the Snowy Peak.'],['nalu','Snow first, then surf? Let\'s go!']]};
+// bina → [kişi, tanışma, arkadaşlık, yardım]
+const STORY={
+ 'sahil.ev':['mango','Mrrow! (A ginger cat strolls in and claims the porch of your new home.)','Purrr… Mango moved in for good. Cats bring luck — and energy!',{t:'energy',n:20}],
+ 'sahil.kafe':['ava','Coffee\'s back! I\'m Ava — I ran this cafe before the storm.','Best cafe on the coast again! Here, fuel for the surfer.',{t:'energy',n:25}],
+ 'sahil.iskele':['tom','Ahoy! Fisher Tom. My boat finally has a place to tie up.','The pier is ready for festival boats. Take a bit of my catch money!',{t:'coin',n:120}],
+ 'sahil.pazar':['bruno','Fresh fish, fresh start! Chef Bruno, at your service.','The market is buzzing! I\'ll cook for the whole festival.',{t:'gift',n:1}],
+ 'sahil.fener':['kai','Captain Kai here. Without this light, no ship can find Cape Cove.','The light shines again! Ships are already turning our way.',{t:'gem',n:5}],
+ 'sahil.dondurma':['zoe','Hi! I\'m Zoe! Ice cream is basically a human right.','Every flavor is back — on the house for my new best friend!',{t:'energy',n:20}],
+ 'sahil.sorf':['ruby','No way… a real surfer? I\'m Ruby! I used to run this surf club.','Boards waxed, club open! Now let\'s make the Surf Festival happen.',{t:'gem',n:10}],
+ 'sahil.bar':['marco','Marco\'s the name, smoothies are the game.','Sunset smoothies are back! Here\'s a little thank-you.',{t:'coin',n:150}],
+ 'sahil.tekne':['sam','Handy Sam! Give me a wrench and I\'ll fix anything.','Every boat in the harbor floats again. Need a hand? Just call.',{t:'gift',n:1}],
+ 'sahil.otel':['mia','Painter Mia! I\'ll paint this hotel every color of the sunset.','Guests are already booking rooms for the festival!',{t:'gem',n:5}],
+ 'sehir.cesme':['lily','Officer Lily. A square without its fountain is just… a square.','The fountain sings again! The whole town is smiling.',{t:'energy',n:20}],
+ 'sehir.firin':['ava','Ava again! This was my grandma\'s bakery. I promised to reopen it.','Warm bread every morning. Take some for the road!',{t:'coin',n:150}],
+ 'sehir.otel':['ruby','Festival guests need beds. I\'ll help you run the hotel!','Fully booked for the festival! You\'re a legend, Nalu.',{t:'gem',n:5}],
+ 'sehir.okul':['zoe','The kids want to learn to surf! Can the school have a surf class?','Surf class is the most popular subject now. Thanks, Coach!',{t:'gift',n:1}],
+ 'sehir.belediye':['lily','The Mayor left me in charge. Fix the Town Hall and I\'ll sign your permit!','Permit signed! The Surf Festival is officially ON!',{t:'gem',n:10}],
+ 'sehir.kutuphane':['rose','Granny Rose, dear. These books hold the story of Cape Cove\'s first surfers.','Look what I found: a map to the legendary surfboard wood in the forest!',{t:'gem',n:5}],
+ 'sehir.cicekci':['leo','Gardener Leo! Flowers make any town feel like home.','Flower garlands for every festival stage — done!',{t:'energy',n:25}],
+ 'sehir.pastane':['bruno','Cakes for the festival? Leave it to Chef Bruno!','A tower of cupcakes, ready for the big day!',{t:'gift',n:1}],
+ 'sehir.saat':['sam','This old clock stopped the night of the storm. Let\'s fix it!','Tick-tock! Cape Cove is back on time.',{t:'coin',n:200}],
+ 'sehir.sinema':['mia','Movie nights under the stars? I\'ll paint the posters!','Opening night: a film about a surfer named Nalu!',{t:'gem',n:5}],
+ 'koy.ciftlik':['leo','My family\'s farm! Help me plant again and we\'ll feed the whole festival.','The fields are green again. Take a basket of goodies!',{t:'gift',n:1}],
+ 'koy.ahir':['marco','Marco here — I look after the animals when I\'m not making smoothies.','The barn is cozy and the animals are happy!',{t:'energy',n:20}],
+ 'koy.degirmen':['sam','A windmill with no sails? Not on my watch!','The sails are spinning. Fresh flour for Ava\'s bakery!',{t:'coin',n:200}],
+ 'koy.kumes':['zoe','The chickens followed me home! Can they live here?','Fresh eggs every morning. The chickens say thanks!',{t:'energy',n:20}],
+ 'koy.ari':['rose','Careful, dear — the bees are shy. Honey makes the best tea.','The hives are humming. A jar of honey for my favorite surfer.',{t:'gem',n:5}],
+ 'koy.sera':['leo','Tropical fruit in a greenhouse? Let\'s grow smoothies!','Mangoes, pineapples, passion fruit… festival smoothies, sorted!',{t:'gift',n:1}],
+ 'koy.kuyu':['lily','The village needs clean water. Let\'s fix the old well.','Cool water for everyone. Good work, deputy Nalu!',{t:'energy',n:25}],
+ 'koy.kahve':['ava','A village cafe! Farmers need coffee too.','The cafe is the heart of the village again.',{t:'coin',n:200}],
+ 'koy.mandira':['bruno','Fresh cheese for festival pizza? Mamma mia, yes!','The cheese wheels are rolling! Pizza night is on me.',{t:'gift',n:1}],
+ 'koy.ambar':['marco','Store the harvest here and nothing goes to waste.','The granary is full. The festival will never go hungry!',{t:'gem',n:10}],
+ 'luna.dolap':['zoe','The Ferris wheel! From the top you can see every wave in the cove.','Round and round! Best view in Cape Cove.',{t:'energy',n:25}],
+ 'luna.roller':['ruby','A roller coaster is just a wave made of steel!','Woohoo! Almost as fun as a barrel wave.',{t:'gem',n:5}],
+ 'luna.sirk':['marco','I used to juggle coconuts here. Let\'s raise the big top!','The show must go on — and it will, at the festival!',{t:'gift',n:1}],
+ 'luna.atli':['rose','I rode this carousel on my very first date, you know.','The horses are prancing again. Thank you, sweetheart.',{t:'coin',n:250}],
+ 'luna.carpisan':['sam','Bumper cars need bumpers. And wheels. And… everything.','Bump bump! They work better than ever.',{t:'energy',n:20}],
+ 'luna.pamuk':['zoe','Cotton candy clouds! The pink ones are the best.','Sugar clouds for everyone! Here, have the biggest one.',{t:'gift',n:1}],
+ 'luna.atis':['lily','Officer Lily never misses a target. Watch this!','Bullseye! Prizes for every festival guest.',{t:'gem',n:5}],
+ 'luna.sihirbaz':['mia','Ta-da! Mia the Magnificent — painting AND magic.','For my final trick: making you smile!',{t:'energy',n:25}],
+ 'luna.korku':['rusty','Boo! Hehe, I\'m Rusty. I\'ve been haunting this ride just for fun.','Rusty\'s Ghost Train: scary-good! I\'ll show you the forest trail.',{t:'coin',n:250}],
+ 'luna.kale':['kai','Captains once used this old castle as a lookout.','From the castle top I watched the last storm clouds drift away.',{t:'gem',n:10}],
+ 'orman.agacev':['rusty','My treehouse! Well… it\'s a tree. Help me put the house part back?','Best treehouse ever. Come hang out anytime!',{t:'energy',n:20}],
+ 'orman.oduncu':['marco','Marco, part-time lumberjack. The festival stages need good wood.','Planks for every stage, cut and ready!',{t:'gift',n:1}],
+ 'orman.goliskele':['shelly','Shelly again! I love this lake. It\'s quiet… for a turtle.','Now even turtles can dock here. Slowly, of course.',{t:'gem',n:5}],
+ 'orman.kamp':['zoe','Camping trip! Marshmallows! Ghost stories! Let\'s fix the campsite!','Campfire\'s lit. Tell us how you learned to surf, Nalu!',{t:'energy',n:25}],
+ 'orman.mantar':['mia','A house made of mushrooms? I have to paint this!','My new favorite studio. So many colors!',{t:'coin',n:300}],
+ 'orman.bal':['rose','Wild forest honey, the sweetest there is.','A pot for the festival tea. You\'re a dear.',{t:'gift',n:1}],
+ 'orman.bekci':['lily','Rangers keep the forest safe. I\'m on double duty!','Patrol complete. The trail to the old grove is clear!',{t:'gem',n:5}],
+ 'orman.balikci':['tom','Tom again! Lake fishing is my secret hobby.','Caught a big one! The festival grill will be busy.',{t:'energy',n:20}],
+ 'orman.kopru':['sam','The bridge to the old grove is broken. Hand me that hammer!','Bridge fixed! The legendary wood is just across.',{t:'coin',n:300}],
+ 'orman.kule':['kai','From the watchtower we can see the old grove AND the Snowy Peak.','There it is — the tree of legend! Nalu, your new board awaits.',{t:'gem',n:10}],
+ 'dag.dagevi':['rose','My mountain chalet! Cozy blankets and hot tea for everyone.','Warm and toasty. Stay as long as you like, dear.',{t:'energy',n:25}],
+ 'dag.kayak':['ruby','Skis are just surfboards for snow. Let\'s fix the lodge!','First run down the mountain — you\'re a natural, Nalu!',{t:'gem',n:5}],
+ 'dag.teleferik':['sam','This cable car links the peak to the cove. Big job!','All aboard! The whole town can ride up now.',{t:'coin',n:350}],
+ 'dag.cikolata':['ava','Hot cocoa with whipped cream for the cold days!','Cocoa\'s ready. Marshmallows? Of course!',{t:'gift',n:1}],
+ 'dag.paten':['zoe','Ice skating! Watch me spin! Whoa—','I can do a triple twirl now. Thanks to you!',{t:'energy',n:20}],
+ 'dag.kizak':['marco','Sleds go fast. Like, really fast. Let\'s build more!','Sled race at the festival. I\'m going to win!',{t:'gem',n:5}],
+ 'dag.gozlem':['mia','The stars up here look like paint splattered across the sky.','I named a star after you, Nalu. It\'s the shiny one.',{t:'coin',n:350}],
+ 'dag.kilise':['lily','The chapel bell will ring to open the festival.','Ding-dong! The festival bell is ready.',{t:'gift',n:1}],
+ 'dag.kaplica':['shelly','Hot springs! Even old turtles need a spa day.','Ahhh… Cape Cove is truly reborn.',{t:'energy',n:30}],
+ 'dag.kale':['ruby','The Snow Castle… the last piece. Then the festival can begin!','Everyone is here, Nalu. The Cape Cove Surf Festival — let\'s ride!',{t:'gem',n:25}]};
+const NALU_MEET=['Nice to meet you! Let\'s make this place shine.','Leave it to me — I\'ll ride this one out!','Stoked to help!','One more step closer to the festival!','Consider it done!','Let\'s fix it up together!'];
+const NALU_FRIEND=['Thanks, friend! Cape Cove is coming back to life.','You\'re the best! The crew keeps growing.','Friends make every wave bigger!','Woohoo! Welcome to the crew!'];
+function storyInit(){ if(!S.story) S.story={intro:0,met:{},fr:{},ch:{}};
+  // eski kayıtlar: zaten onarılmış binaların sakinleri sessizce tanışılmış/arkadaş sayılır
+  Object.entries(S.bld||{}).forEach(([k,v])=>{ if(!STORY[k]) return; if(v>=1) S.story.met[k]=1; if(v>=3) S.story.fr[k]=1; });
+  AREAS.forEach(a=>{ if(a.b.some(b=>bLevel(a.id,b.id)>0)) S.story.ch[a.id]=1; }); S.story.ch.sahil=1; }
+function friendsList(){ const ids=[...new Set(Object.keys(S.story?.fr||{}).filter(k=>STORY[k]).map(k=>STORY[k][0]))]; return ids; }
+/* diyalog sahnesi: Nalu solda, konuşan kişi sağda; dokunarak ilerler */
+let storyBusy=false;
+function storyScene(lines,done,opt={}){
+  storyBusy=true; const L=$('#story'); let i=0, typing=null;
+  const other=lines.map(x=>x[0]).find(w=>w!=='nalu')||'shelly';
+  L.innerHTML=`<div class="st-bg"></div>${opt.title?`<div class="st-title disp">${opt.title}</div>`:''}
+    <img class="st-p l" src="a/${CAST.nalu[1]}.webp" alt=""><img class="st-p r" src="a/${CAST[other][1]}.webp" alt="">
+    <div class="st-box"><div class="st-name disp"></div><div class="st-text"></div><div class="st-next">Tap ▸</div></div><button class="st-skip">Skip</button>`;
+  L.hidden=false; L.classList.remove('out'); void L.offsetWidth; L.classList.add('in');
+  const pl=L.querySelector('.st-p.l'), pr=L.querySelector('.st-p.r'), nm=L.querySelector('.st-name'), tx=L.querySelector('.st-text');
+  const showLine=()=>{ const [w,t]=lines[i]; const isN=w==='nalu';
+    if(!isN&&!pr.src.endsWith(CAST[w][1]+'.webp')) pr.src=`a/${CAST[w][1]}.webp`;
+    pl.classList.toggle('on',isN); pr.classList.toggle('on',!isN); nm.textContent=CAST[w][0]; nm.classList.toggle('r',!isN);
+    let k=0; clearInterval(typing); tx.textContent=''; typing=setInterval(()=>{ k+=2; tx.textContent=t.slice(0,k); if(k>=t.length){clearInterval(typing); typing=null;} },16);
+    try{SFX.spawn()}catch(_){} };
+  const finish=()=>{ clearInterval(typing); L.classList.remove('in'); L.classList.add('out'); setTimeout(()=>{ L.hidden=true; L.innerHTML=''; storyBusy=false; if(done) done(); },260); };
+  L.onclick=e=>{ if(e.target.closest('.st-skip')) return finish(); if(typing){ clearInterval(typing); typing=null; tx.textContent=lines[i][1]; return; } i++; if(i>=lines.length) finish(); else showLine(); };
+  showLine();
+}
+function storyAfterBuild(key,newLv,el){
+  const st=STORY[key]; if(!st||!S.story) return; const [who,meet,fr,rw]=st;
+  if(newLv>=1&&!S.story.met[key]){ S.story.met[key]=1; save(); setTimeout(()=>storyScene([[who,meet],['nalu',pick(NALU_MEET)]]),650); return; }
+  if(newLv>=3&&!S.story.fr[key]){ S.story.fr[key]=1; save();
+    setTimeout(()=>storyScene([[who,fr],['nalu',pick(NALU_FRIEND)]],()=>{ toast(`💛 ${CAST[who][0]} is now your friend!`); grant(rw,el||$('#townval')); if(rw.t==='gift') toast('🎁 A gift box is waiting on your merge board!'); }),650); }
+}
+function storyChapterCheck(){ if(!S.story||storyBusy||mOpen||tutOn()) return;
+  const a=AREAS.find(a=>a.id!=='sahil'&&S.lvl>=a.req&&!S.story.ch[a.id]); if(!a) return;
+  S.story.ch[a.id]=1; save(); storyScene(CHAPTERS[a.id],null,{title:'New chapter: '+a.n});
+}
+
+/* ---------------- ÖĞRETİCİ (ilk açılış) ---------------- */
+const tutOn=()=>S&&S.tut!=null&&S.tut!=='done';
+const TUT=[
+  {k:'tap',  txt:'Tap the <b>Coffee Machine</b> to make coffee beans!', tgt:()=>cellOf(S.board.findIndex(it=>it&&it.c==='g_coffee')), screen:'game',
+   ok:()=>coffeeCount(1)>(S.tutC0||0)||coffeeCount(2)>0},
+  {k:'merge',txt:'Drag one bean onto another to <b>merge</b> them into Hot Coffee!', tgt:()=>{const p=beanPair(); return p?cellOf(p[1]):null;}, drag:()=>beanPair(), screen:'game',
+   ok:()=>coffeeCount(2)>0},
+  {k:'give', txt:'The order is ready! Tap <b>GIVE</b> to deliver it.', tgt:()=>$('#orders .order.ready .give'), screen:'game', ok:()=>S.tutGive},
+  {k:'town', txt:'Coins fix houses! Tap <b>Town</b> to visit Cape Cove.', tgt:()=>$('#game [data-act="toTown"]'), screen:'game', ok:()=>screen==='town'},
+  {k:'bld',  txt:'Your new home! Tap the <b>Beach House</b> to repair it.', tgt:()=>$('#plot-sahil-ev'), screen:'town', ok:()=>(mOpen&&$('#modal [data-act="doBuild"]'))||doBuild.busy||bLevel('sahil','ev')>=1},
+  {k:'up',   txt:'Tap <b>Upgrade</b> to spend your coins.', tgt:()=>$('#modal [data-act="doBuild"]'), ok:()=>doBuild.busy||bLevel('sahil','ev')>=1}];
+function cellOf(i){ return i>=0?boardEl().children[i]:null; }
+function coffeeCount(l){ return S.board.filter((it,j)=>it&&!it.lock&&!S.fog[j]&&it.c==='coffee'&&it.l===l).length; }
+function beanPair(){ const ix=S.board.map((it,j)=>it&&!it.lock&&!S.fog[j]&&it.c==='coffee'&&it.l===1?j:-1).filter(j=>j>=0); return ix.length>=2?[ix[0],ix[1]]:null; }
+let tutIv=0, tutHandAn=null, tutDragKey='';
+function tutStart(){ S.tut=0; S.tutC0=coffeeCount(1); S.tutGive=false;
+  // ilk sipariş: Hot Coffee (2 çekirdeğin birleşimi); bina için yeterli para
+  const o=S.orders[0]; if(o){ o.need=[{c:'coffee',l:2}]; o.coins=Math.max(o.coins,40); o.star=0; }
+  if(S.coins<60) S.coins=60; save(); show('game'); tutRender(); clearInterval(tutIv); tutIv=setInterval(tutTick,250); }
+function tutTick(){ if(!tutOn()){ clearInterval(tutIv); return; }
+  if(S.tut>=TUT.length){ $('#tut').hidden=true; if(!storyBusy&&!mOpen&&!tutTick.ending){ tutTick.ending=1; setTimeout(()=>{tutTick.ending=0; if(tutOn()&&!storyBusy&&!mOpen) tutEnd();},500); } return; }
+  const st=TUT[S.tut];
+  if(st.k==='up'&&!mOpen&&!doBuild.busy&&bLevel('sahil','ev')<1){ S.tut--; }
+  else if(st.ok()){ S.tut++; save(); }
+  tutRender(); }
+function tutResume(){ clearInterval(tutIv); tutIv=setInterval(tutTick,250); show((TUT[S.tut]&&TUT[S.tut].screen)||'game'); tutRender(); }
+function tutRender(){ const T=$('#tut'), st=TUT[S.tut]; if(!st||storyBusy){ T.hidden=true; return; }
+  T.hidden=false; const el=st.tgt(), r=el&&el.offsetParent!==null?el.getBoundingClientRect():null;
+  const sp=T.querySelector('.t-spot'), hd=T.querySelector('.t-hand'), bb=T.querySelector('.t-bub');
+  bb.querySelector('.t-txt').innerHTML=st.txt;
+  if(r&&r.width){ const pad=6; Object.assign(sp.style,{display:'block',left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
+    const below=r.top<innerHeight*.5; bb.style.top=below?Math.min(innerHeight-150,r.bottom+26)+'px':''; bb.style.bottom=below?'':Math.max(12,innerHeight-r.top+26)+'px';
+    const pr=st.drag&&st.drag(); const key=st.k+(pr?pr.join('-'):'')+Math.round(r.left)+'-'+Math.round(r.top);
+    if(key!==tutDragKey){ tutDragKey=key; if(tutHandAn) tutHandAn.cancel(); hd.style.display='block';
+      if(pr){ const a=cellOf(pr[0]).getBoundingClientRect(), b=cellOf(pr[1]).getBoundingClientRect();
+        tutHandAn=hd.animate([{transform:`translate(${a.left+a.width/2}px,${a.top+a.height/2}px) scale(1)`,opacity:0},{transform:`translate(${a.left+a.width/2}px,${a.top+a.height/2}px) scale(.9)`,opacity:1,offset:.15},{transform:`translate(${b.left+b.width/2}px,${b.top+b.height/2}px) scale(.9)`,opacity:1,offset:.7},{transform:`translate(${b.left+b.width/2}px,${b.top+b.height/2}px) scale(1)`,opacity:0}],{duration:1600,iterations:Infinity,easing:'ease-in-out'}); }
+      else { const x=r.left+r.width*.6, y=r.top+r.height*.6; tutHandAn=hd.animate([{transform:`translate(${x}px,${y}px) scale(1)`},{transform:`translate(${x}px,${y}px) scale(.82)`,offset:.5},{transform:`translate(${x}px,${y}px) scale(1)`}],{duration:900,iterations:Infinity}); } }
+  } else { sp.style.display='none'; hd.style.display='none'; tutDragKey=''; bb.style.top=''; bb.style.bottom='120px'; }
+}
+function tutEnd(){ S.tut='done'; clearInterval(tutIv); if(tutHandAn) tutHandAn.cancel(); $('#tut').hidden=true; save();
+  storyScene([['shelly','Amazing! That\'s all there is to it: merge, fill orders, fix houses.'],['shelly','Every house brings back a neighbor — and every friend will help you. Good luck, Nalu!']],()=>{ grant({t:'energy',n:20},$('#townval')); toast('🎉 Tutorial complete! +20 energy'); if(S.daily.last!==dayId()) queueModal(()=>openDaily()); });
+}
+
+/* ---------------- EK EFEKTLER ---------------- */
+/* parıltılı patlama: dönen ışık huzmeleri + flaş + uçuşan simler */
+function sparkleBurst(el,o={}){ const r=(el&&el.getBoundingClientRect)?el.getBoundingClientRect():(el||rectOf(null)), x=r.left+r.width/2, y=r.top+r.height/2, sz=Math.max(70,Math.min(r.width,r.height)*(o.big?2.6:2));
+  const rays=document.createElement('div'); rays.className='sbrays'; rays.style.cssText=`left:${x-sz}px;top:${y-sz}px;width:${sz*2}px;height:${sz*2}px`; document.body.appendChild(rays);
+  rays.animate([{transform:'scale(.2) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(40deg)',opacity:1,offset:.3},{transform:'scale(1.15) rotate(110deg)',opacity:0}],{duration:o.big?1500:1100,easing:'ease-out'}).onfinish=()=>rays.remove();
+  const fl=document.createElement('div'); fl.className='sbflash'; fl.style.cssText=`left:${x-sz/2}px;top:${y-sz/2}px;width:${sz}px;height:${sz}px`; document.body.appendChild(fl);
+  fl.animate([{transform:'scale(.2)',opacity:1},{transform:'scale(1.3)',opacity:0}],{duration:450,easing:'ease-out'}).onfinish=()=>fl.remove();
+  const n=o.big?30:20, cols=['#fff','#ffe66d','#ffd23f','#ff9de2','#9be7ff'];
+  for(let k=0;k<n;k++){ const s=document.createElement('span'); s.className='glit'; s.textContent=k%3?'✦':'★'; s.style.color=cols[k%cols.length]; s.style.left=x+'px'; s.style.top=y+'px'; s.style.fontSize=(10+rnd(14))+'px'; document.body.appendChild(s);
+    const a=Math.random()*Math.PI*2, d=sz*(.35+Math.random()*.6), up=-20-rnd(30);
+    s.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d*.7}px),calc(-50% + ${Math.sin(a)*d*.7+up/2}px)) scale(1.3) rotate(90deg)`,opacity:1,offset:.5},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+40}px)) scale(.3) rotate(200deg)`,opacity:0}],{duration:900+rnd(600),delay:rnd(120),easing:'cubic-bezier(.2,.7,.4,1)',fill:'backwards'}).onfinish=()=>s.remove(); }
+}
+/* altın harcama: HUD'daki paralar binaya kavisle uçar, her biri varınca küçük parıltı */
+function coinSpendFly(fromEl,toEl,n=6){ const a=rectOf(fromEl), b=rectOf(toEl); const x1=b.left+b.width/2, y1=b.top+b.height*.45;
+  for(let k=0;k<n;k++){ const s=document.createElement('span'); s.className='fly'; s.innerHTML=IMG('coin_1','ri'); document.body.appendChild(s);
+    const x0=a.left+10+(Math.random()-.5)*16, y0=a.top+a.height/2-13, mx=(x0+x1)/2+(Math.random()-.5)*110, my=(y0+y1)/2-30-rnd(50);
+    const an=s.animate([{transform:`translate(${x0}px,${y0}px) scale(.7)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.25)`,opacity:1,offset:.5},{transform:`translate(${x1-13}px,${y1-13}px) scale(.5)`,opacity:.95}],{duration:620,delay:k*70,easing:'cubic-bezier(.5,0,.6,1)',fill:'backwards'});
+    an.onfinish=()=>{ s.remove(); const p=document.createElement('span'); p.className='glit'; p.textContent='✦'; p.style.cssText=`left:${x1+(Math.random()-.5)*30}px;top:${y1+(Math.random()-.5)*20}px;color:#ffe66d;font-size:16px`; document.body.appendChild(p);
+      p.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-90%) scale(1.3)',opacity:0}],{duration:420}).onfinish=()=>p.remove(); try{SFX.coin()}catch(_){} }; }
+}
+/* hediye paketi açılışı: kutu büyüyüp sallanır, parlar ve kapağı uçar */
+function giftOpenFX(cell){ const r=rectOf(cell), f=document.createElement('div'); f.className='flyit'; f.innerHTML=IMG('gift_1'); const s=r.width;
+  f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${s}px;height:${s}px;z-index:63`; document.body.appendChild(f);
+  f.animate([{transform:'scale(1) rotate(0)'},{transform:'scale(1.25) rotate(-12deg)',offset:.25},{transform:'scale(1.3) rotate(12deg)',offset:.5},{transform:'scale(1.6) rotate(0)',opacity:1,offset:.75},{transform:'scale(2.2)',opacity:0}],{duration:480,easing:'ease-in-out'}).onfinish=()=>f.remove();
+  const rr={left:r.left,top:r.top,width:r.width,height:r.height}; setTimeout(()=>sparkleBurst(rr,{big:true}),300);
+}
+
 /* ---------------- YÜKLEME & BAŞLANGIÇ ---------------- */
 function boot(){
   S=load(); if(typeof S.av!=='number') S.av=0;
+  storyInit();
   packInit();
   invLists(); if(S.invSize<5) S.invSize=5; { const g=S.inv.filter(it=>it&&CHAINS[it.c]&&CHAINS[it.c].kind==='gen'); if(g.length){ S.genInv.push(...g); S.inv=S.inv.filter(it=>!g.includes(it)); } }
   // eski 12 binalık kasaba anahtarlarını yeni 60 binalık haritaya taşı
@@ -1881,7 +2148,9 @@ function start(){
   const ld=$('#loading'); ld.animate([{opacity:1},{opacity:0}],{duration:350}).onfinish=()=>ld.hidden=true;
   document.documentElement.style.setProperty('--cell',cellGuess()+'px');
   $('#hud').hidden=false; show('town');
-  if(S.daily.last!==dayId()) queueModal(()=>openDaily());
+  if(tutOn()){ if(!S.story.intro) setTimeout(()=>storyScene(STORY_INTRO,()=>{S.story.intro=1; save(); tutStart();},{title:'Welcome to Cape Cove'}),400); else tutResume(); }
+  else { if(!S.story.intro) setTimeout(()=>storyScene(STORY_INTRO,()=>{S.story.intro=1; save(); if(S.daily.last!==dayId()) queueModal(()=>openDaily());},{title:'Welcome to Cape Cove'}),400);
+    else if(S.daily.last!==dayId()) queueModal(()=>openDaily()); }
 
   if(S.lvl>(S.lvClaimed||1) ) queueModal(()=>openLevelUp());
 }
