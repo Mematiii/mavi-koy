@@ -1228,7 +1228,7 @@ function mapBase(){ const m=$('#map'); return Math.max(m.clientWidth*2.4, 900); 
 function mapLimits(){ const m=$('#map'), W=mapBase(), H=W*1536/1024, minZ=Math.max(m.clientWidth/W, m.clientHeight/H); return {W,H,minZ,maxZ:2.6}; }
 function mapApply(){ const m=$('#map'), bm=$('#bigmap'); if(!bm) return; const {W,H,minZ,maxZ}=mapLimits();
   MV.z=Math.min(maxZ,Math.max(minZ,MV.z)); const sw=W*MV.z, sh=H*MV.z;
-  const P=mapPad(); MV.x=Math.min(P.l,Math.max(m.clientWidth-sw-P.r,MV.x)); MV.y=Math.min(P.t,Math.max(m.clientHeight-sh-P.b,MV.y));
+  MV.x=Math.min(0,Math.max(m.clientWidth-sw,MV.x)); MV.y=Math.min(0,Math.max(m.clientHeight-sh,MV.y));
   bm.style.width=W+'px'; bm.style.transform=`translate(${MV.x}px,${MV.y}px) scale(${MV.z})`; bm.style.setProperty('--iz',1/MV.z); }
 /* yükseltme rozetlerini bulutların ve komşu binaların üstüne taşı */
 function upLayer(){ const bm=$('#bigmap'); if(!bm) return; const L=document.createElement('div'); L.className='uplayer'; bm.appendChild(L);
