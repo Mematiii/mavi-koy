@@ -15,7 +15,7 @@ workflows:
         XCODE_SCHEME: "App"
         APP_VERSION: "1.1"
       node: 20
-      xcode: latest
+      xcode: 26.4
       cocoapods: default
     scripts:
       - name: Install packages
@@ -29,7 +29,11 @@ workflows:
       - name: Icon and splash
         script: npm run assets
       - name: Sync
-        script: npx cap sync ios
+        script: |
+          npx cap sync ios
+          PODPBX=ios/App/Pods/Pods.xcodeproj/project.pbxproj
+          if [ -f $PODPBX ]; then sed -i '' -E "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g" $PODPBX; fi
+          sed -i '' -E "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g" ios/App/App.xcodeproj/project.pbxproj
       - name: Apply signing profiles
         script: xcode-project use-profiles
       - name: Version and build number
@@ -39,9 +43,16 @@ workflows:
           agvtool new-version -all $BUILD_NUMBER
       - name: Build IPA
         script: |
+          set +e
           xcode-project build-ipa \
             --workspace "$XCODE_WORKSPACE" \
             --scheme "$XCODE_SCHEME"
+          RC=$?
+          if [ $RC -ne 0 ]; then
+            echo "===== XCODE ERRORS ====="
+            grep -h -E "error:|Error:|fatal" /tmp/xcodebuild_logs/*.log | head -40
+            exit $RC
+          fi
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
