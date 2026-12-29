@@ -666,6 +666,27 @@ img.ri{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.35em}
 .frl .fr small{font-size:9px;color:#7b5a3a;text-align:center;line-height:1.1;font-weight:800}
 .btn .ri{width:1.15em;height:1.15em;vertical-align:-.2em}
 .fly,.confetti{left:0;top:0}
+/* ---- canlı 3D efekt katmanı ---- */
+#fxgl{position:absolute;inset:0;z-index:65;pointer-events:none}
+#fxlight{position:absolute;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;z-index:39;pointer-events:none;background:radial-gradient(circle,rgba(255,246,214,.34) 0%,rgba(255,236,190,.14) 38%,rgba(255,236,190,0) 70%);mix-blend-mode:soft-light;will-change:transform}
+.cell{position:relative}
+.cell .it{position:relative;filter:drop-shadow(calc(var(--sx,1.5)*1px) calc(var(--sy,2.5)*1px) 1.6px rgba(50,28,6,.32)) brightness(calc(1 + var(--gl,0)*.14)) saturate(calc(1 + var(--gl,0)*.12))}
+.cell:not(.locked):not(.pop):has(.it)::before{content:"";position:absolute;left:22%;right:22%;bottom:9%;height:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,35,10,.32),rgba(60,35,10,0));transform:translate(calc(var(--sx,1.5)*.6px),calc(var(--sy,2.5)*.4px));pointer-events:none;transition:opacity .15s}
+.cell.dragging::before{opacity:.15}
+#ghost{filter:drop-shadow(calc(var(--gx,6px)) calc(var(--gy,16px)) 7px rgba(40,22,4,.32)) brightness(1.06)!important}
+.afog{translate:calc(var(--px,0)*-6px) calc(var(--py,0)*-4px);transition:translate .4s ease-out}
+#loading .logo{translate:calc(var(--px,0)*-8px) calc(var(--py,0)*-6px);transition:translate .35s ease-out}
+/* kabarık, ışıklı butonlar ve kartlar */
+.btn{position:relative}
+.btn::after{content:"";position:absolute;left:16px;right:16px;top:4px;height:38%;border-radius:12px 12px 40% 40%/12px 12px 100% 100%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none;mix-blend-mode:screen}
+.btn:disabled::after{opacity:.3}
+.nb,.ev{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.12),0 3px 0 var(--blue-d,#1c6fb3),0 6px 10px rgba(30,40,70,.28)}
+.ev{box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 0 rgba(170,110,0,.18),0 3px 0 #d79a1c,0 6px 10px rgba(80,50,0,.25)}
+.nb::after,.ev::after{content:"";position:absolute;left:12%;right:12%;top:6%;height:34%;border-radius:10px 10px 50% 50%;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+.pill{box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.25),0 4px 8px rgba(0,0,0,.25)}
+.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(120,80,30,.1),0 3px 0 rgba(0,0,0,.08),0 8px 16px rgba(60,40,10,.14)}
+.btn:active:not(:disabled),.nb:active,.ev:active{filter:brightness(.95) drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+@media (prefers-reduced-motion:reduce){#fxlight{display:none}.afog,#loading .logo{translate:none}}
 </style>
 
 <div id="app">
@@ -2155,5 +2176,93 @@ function start(){
   if(S.lvl>(S.lvClaimed||1) ) queueModal(()=>openLevelUp());
 }
 S=null; boot();
+/* ---------------- CANLI 3D EFEKT KATMANI ----------------
+   Parmağı takip eden ışık, yöne göre gölge/parlama, derinlik paralaksı ve WebGL parçacıkları
+   (ışıltı, toz, damla, sis). WebGL yoksa 2D canvas ile aynı parçacıklar çizilir. */
+const FX3D=(()=>{
+  const app=document.getElementById('app'); const cv=document.createElement('canvas'); cv.id='fxgl'; app.appendChild(cv);
+  const lt=document.createElement('div'); lt.id='fxlight'; app.appendChild(lt);
+  const MAX=700, P=[]; let W=0,H=0,DPR=1,gl=null,ctx=null,prog,buf,loc={},reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L={x:0,y:0,tx:0,ty:0,last:0};
+  function size(){ const r=app.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; if(gl) gl.viewport(0,0,cv.width,cv.height); if(!L.last){ L.x=L.tx=W*.22; L.y=L.ty=H*.18; } }
+  try{ gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false}); }catch(e){ gl=null; }
+  if(gl){ const vs=`attribute vec2 p;attribute float s;attribute vec4 c;attribute float t;uniform vec2 r;varying vec4 vc;varying float vt;
+      void main(){vec2 q=p/r*2.-1.;gl_Position=vec4(q.x,-q.y,0.,1.);gl_PointSize=s;vc=c;vt=t;}`;
+    const fs=`precision mediump float;varying vec4 vc;varying float vt;
+      void main(){vec2 q=gl_PointCoord*2.-1.;float d=length(q);float a;vec3 col=vc.rgb;
+        if(vt<.5){float core=exp(-d*d*7.);float ray=max(0.,1.-abs(q.x)*7.)*max(0.,1.-abs(q.y))+max(0.,1.-abs(q.y)*7.)*max(0.,1.-abs(q.x));a=clamp(core+ray,0.,1.)*vc.a;gl_FragColor=vec4(col*a,0.);return;}
+        else if(vt<1.5){a=smoothstep(1.,.2,d)*vc.a;}
+        else if(vt<2.5){a=exp(-d*d*2.6)*vc.a;}
+        else {a=smoothstep(1.,.8,d)*vc.a;float h=exp(-dot(q+vec2(.35,.35),q+vec2(.35,.35))*14.);col=mix(col,vec3(1.),h);}
+        gl_FragColor=vec4(col*a,a);}`;
+    const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;};
+    prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ gl=null; } else { gl.useProgram(prog); buf=gl.createBuffer(); ['p','s','c','t'].forEach(n=>loc[n]=gl.getAttribLocation(prog,n)); loc.r=gl.getUniformLocation(prog,'r'); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); }
+  }
+  if(!gl){ ctx=cv.getContext('2d'); }
+  size(); addEventListener('resize',size);
+  const COL={spark:[[1,.95,.7],[1,1,1],[1,.8,.4],[.75,.95,1],[1,.75,.95]],dust:[[.85,.72,.55],[.95,.88,.75]],mist:[[1,1,1]],drop:[[.45,.78,1],[.35,.7,.98]]};
+  const TY={spark:0,dust:1,mist:2,drop:3};
+  function add(o){ if(P.length>=MAX) P.shift(); P.push(o); }
+  function emit(x,y,kind,n=10,o={}){ if(reduced&&kind!=='spark') return; const cs=COL[kind];
+    for(let k=0;k<n;k++){ const a=Math.random()*Math.PI*2, sp=(o.speed||1)*(kind==='mist'?.25:kind==='dust'?.9:1.6)*(.4+Math.random());
+      const c=cs[k%cs.length];
+      add({x:x+(Math.random()-.5)*(o.spread||10),y:y+(Math.random()-.5)*(o.spread||10),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(kind==='drop'?2.2:kind==='spark'?.8:.3),
+        g:kind==='drop'?.12:kind==='dust'?-.004:kind==='spark'?.02:-.006, life:0, max:(kind==='mist'?120:kind==='dust'?70:kind==='drop'?50:55)*(.7+Math.random()*.6),
+        s:(kind==='mist'?60:kind==='dust'?6:kind==='drop'?7:12)*(.6+Math.random()*.8)*(o.scale||1), t:TY[kind], c, a:(kind==='mist'?.35:kind==='dust'?.55:1)*(o.alpha||1), tw:Math.random()*6});
+    } }
+  function burstEl(el,kind){ const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():el; if(!r||!r.width) return; const a=app.getBoundingClientRect();
+    const x=r.left-a.left+r.width/2, y=r.top-a.top+r.height/2;
+    if(kind==='merge'){ emit(x,y,'spark',14,{spread:r.width*.5}); emit(x,y+r.height*.3,'dust',6,{spread:r.width*.6}); }
+    else if(kind==='water'){ emit(x,y,'drop',12,{spread:r.width*.4}); emit(x,y,'spark',8,{spread:r.width*.4}); }
+    else if(kind==='dust'){ emit(x,y+r.height*.3,'dust',14,{spread:r.width*.8,speed:1.2}); emit(x,y+r.height*.2,'mist',3,{spread:r.width*.5,scale:.7,alpha:.6}); }
+    else if(kind==='big'){ emit(x,y,'spark',30,{spread:r.width*.7,speed:1.4}); emit(x,y,'mist',4,{spread:r.width*.6,alpha:.5}); }
+    else emit(x,y,'spark',12,{spread:r.width*.5}); }
+  // ortam: kasabada güneş huzmesinde toz, kıyıda deniz sisi; tahtada ara sıra ışıltı
+  let amb=0;
+  function ambient(){ if(reduced||document.hidden) return; amb++;
+    if(screen==='town'){ if(amb%9===0) emit(Math.random()*W, H*(.25+Math.random()*.6),'dust',1,{speed:.25,alpha:.7}); if(amb%40===0) emit(Math.random()*W, H*(.78+Math.random()*.15),'mist',1,{speed:.4,scale:1.8,alpha:.5}); }
+    else if(screen==='game'&&amb%55===0){ const cells=[...document.querySelectorAll('#board .cell .it')]; const el=cells[Math.floor(Math.random()*cells.length)]; if(el){ const r=el.getBoundingClientRect(), a=app.getBoundingClientRect(); emit(r.left-a.left+r.width*(.2+Math.random()*.6), r.top-a.top+r.height*(.2+Math.random()*.5),'spark',1,{spread:2,speed:.1,scale:.8}); } } }
+  const data=new Float32Array(MAX*8);
+  function frame(){ requestAnimationFrame(frame); if(document.hidden) return; ambient();
+    // ışık: parmağa doğru yumuşak takip; 3 sn dokunulmazsa sol üste döner
+    if(performance.now()-L.last>3000){ L.tx=W*.22; L.ty=H*.18; }
+    L.x+=(L.tx-L.x)*.12; L.y+=(L.ty-L.y)*.12; lt.style.transform=`translate(${L.x}px,${L.y}px)`;
+    const nx=(L.x/W-.5)*2, ny=(L.y/H-.5)*2; app.style.setProperty('--lx',nx.toFixed(3)); app.style.setProperty('--ly',ny.toFixed(3));
+    shade(); const gh=document.getElementById('ghost'); if(gh){ const r=gh.getBoundingClientRect(), a=app.getBoundingClientRect(); let dx=r.left-a.left+r.width/2-L.x, dy=r.top-a.top+r.height/2-L.y; const d=Math.hypot(dx,dy)||1; gh.style.setProperty('--gx',(dx/d*7).toFixed(1)+'px'); gh.style.setProperty('--gy',(10+dy/d*6).toFixed(1)+'px'); }
+    let n=0; for(let i=P.length-1;i>=0;i--){ const p=P[i]; p.life++; if(p.life>p.max){ P.splice(i,1); continue; } p.vy+=p.g; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; }
+    if(gl){ gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); if(!P.length) return;
+      for(const p of P){ const k=p.life/p.max, fade=k<.15?k/.15:1-(k-.15)/.85, tw=p.t===0?.6+.4*Math.sin(p.life*.35+p.tw):1;
+        data.set([p.x*DPR,p.y*DPR,p.s*DPR*(p.t===2?1+k:1),p.c[0],p.c[1],p.c[2],p.a*fade*tw,p.t],n*8); n++; }
+      gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,n*8),gl.DYNAMIC_DRAW);
+      const st=32; gl.enableVertexAttribArray(loc.p); gl.vertexAttribPointer(loc.p,2,gl.FLOAT,false,st,0);
+      gl.enableVertexAttribArray(loc.s); gl.vertexAttribPointer(loc.s,1,gl.FLOAT,false,st,8);
+      gl.enableVertexAttribArray(loc.c); gl.vertexAttribPointer(loc.c,4,gl.FLOAT,false,st,12);
+      gl.enableVertexAttribArray(loc.t); gl.vertexAttribPointer(loc.t,1,gl.FLOAT,false,st,28);
+      gl.uniform2f(loc.r,cv.width,cv.height); gl.drawArrays(gl.POINTS,0,n); }
+    else if(ctx){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+      for(const p of P){ const k=p.life/p.max, fade=k<.15?k/.15:1-(k-.15)/.85, a=p.a*fade, r=p.s/2*(p.t===2?1+k:1);
+        const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r); const c=`${p.c[0]*255|0},${p.c[1]*255|0},${p.c[2]*255|0}`;
+        g.addColorStop(0,`rgba(${c},${a})`); g.addColorStop(1,`rgba(${c},0)`); ctx.globalCompositeOperation=p.t===0?'lighter':'source-over'; ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,7); ctx.fill(); } }
+  }
+  // tahtadaki eşyalar: gölge ışığın tersine düşer, ışığa yakın olan parlar
+  let shadeT=0;
+  function shade(){ if(screen!=='game'||++shadeT%2) return; const a=app.getBoundingClientRect();
+    document.querySelectorAll('#board .cell').forEach(c=>{ if(!c.firstElementChild){ return; } const r=c.getBoundingClientRect(); const cx=r.left-a.left+r.width/2, cy=r.top-a.top+r.height/2;
+      let dx=cx-L.x, dy=cy-L.y; const d=Math.hypot(dx,dy)||1; const k=Math.min(1,d/260);
+      c.style.setProperty('--sx',(dx/d*(1.5+k*3)).toFixed(1)); c.style.setProperty('--sy',(dy/d*(1.5+k*3)).toFixed(1)); c.style.setProperty('--gl',Math.max(0,1-d/150).toFixed(2)); }); }
+  function point(e){ const a=app.getBoundingClientRect(); L.tx=e.clientX-a.left; L.ty=e.clientY-a.top; L.last=performance.now();
+    app.style.setProperty('--px',((L.tx/W-.5)*2).toFixed(3)); app.style.setProperty('--py',((L.ty/H-.5)*2).toFixed(3)); }
+  addEventListener('pointerdown',point,{passive:true}); addEventListener('pointermove',point,{passive:true});
+  requestAnimationFrame(frame);
+  return {emit,burstEl,gl:!!gl};
+})();
+// mevcut efektlere parçacık ekle
+(()=>{ const WATER=new Set(['beach','fish','juice','boats','icecream','beachgear','soap','cleaning','laundry']);
+  const _m0=mergeFX0; mergeFX0=function(el){ _m0(el); const c=el.closest&&el.closest('.cell'); const it=c?S.board[+c.dataset.i]:null; FX3D.burstEl(el,it&&WATER.has(it.c)?'water':'merge'); };
+  const _pf=puffAt; puffAt=function(el,n){ _pf(el,n); FX3D.burstEl(el,'dust'); };
+  const _sb=sparkleBurst; sparkleBurst=function(el,o={}){ _sb(el,o); FX3D.burstEl(el,o.big?'big':'spark'); };
+})();
+
 </script>
 </body></html>
