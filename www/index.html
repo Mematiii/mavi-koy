@@ -549,13 +549,14 @@ img.ri{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.35em}
 .ev.dtask .medal img{width:34px;height:34px;object-fit:contain;display:block}
 /* ==== Travel Town tarzı yakınlaşan harita ==== */
 #map{position:relative;overflow:hidden!important;touch-action:none;background:#3bb6e0!important}
-.bigmap{position:absolute!important;left:0;top:0;margin:0!important;width:1000px;aspect-ratio:1024/1536!important;transform-origin:0 0;background:url(a/isl_big.webp) center/100% 100% no-repeat!important;will-change:transform}
-.bplot{width:11%!important}
+.bigmap{position:absolute!important;left:0;top:0;margin:0!important;width:1000px;aspect-ratio:1/2!important;transform-origin:0 0;background:url(a/mt_00.webp) 0% 0.0%/50.03% 25.02% no-repeat,url(a/mt_01.webp) 100% 0.0%/50.03% 25.02% no-repeat,url(a/mt_10.webp) 0% 33.333%/50.03% 25.02% no-repeat,url(a/mt_11.webp) 100% 33.333%/50.03% 25.02% no-repeat,url(a/mt_20.webp) 0% 66.667%/50.03% 25.02% no-repeat,url(a/mt_21.webp) 100% 66.667%/50.03% 25.02% no-repeat,url(a/mt_30.webp) 0% 100.0%/50.03% 25.02% no-repeat,url(a/mt_31.webp) 100% 100.0%/50.03% 25.02% no-repeat,#8fcf6a!important;will-change:transform}
+.bplot{width:8.8%!important}
 .bplot .tag,.bplot .stars,.bplot .up,.bplot .lockb{font-size:13px}
-.afog{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(a/fog.webp) center/contain no-repeat;z-index:150;pointer-events:none;animation:afog 5s ease-in-out infinite;animation-delay:var(--d)}
+.afog.st{animation:none}
+.afog{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(a/fog.webp) center/contain no-repeat;z-index:150;pointer-events:none;animation:afog 5s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes afog{50%{transform:translate(-50%,-50%) translateX(6px) scale(1.04)}}
 .alock{position:absolute;z-index:160;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.92);border-radius:16px;padding:8px 16px;box-shadow:0 4px 0 rgba(0,0,0,.18);pointer-events:none;white-space:nowrap}
-.alock .ri{width:30px;height:30px}.alock b{font-family:var(--f-display);font-size:20px;color:#5a3418}.alock small{font-size:13px;color:#8a6a4a}
+.alock{scale:max(1,calc(var(--iz,1)*.6))}.alock .ri{width:30px;height:30px}.alock b{font-family:var(--f-display);font-size:20px;color:#5a3418}.alock small{font-size:13px;color:#8a6a4a}
 .zoomctl{position:absolute;right:10px;bottom:90px;z-index:20;display:flex;flex-direction:column;gap:8px}
 .zoomctl button{width:44px;height:44px;border-radius:50%;background:linear-gradient(#fff,#e8f3ff);border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.25);font-size:26px;line-height:1;color:#2f6fb8;font-family:var(--f-display)}
 .bplot.locked .cloud{display:block}
@@ -914,73 +915,74 @@ const ENERGY_MAX = 100, ENERGY_SEC = 120;          // 2 dakikada 1 enerji
 const COLS = 7, ROWS = 8, N = COLS*ROWS;
 const PEOPLE = [['👩‍🍳','Chef Ava'],['🧑‍🌾','Gardener Leo'],['👵','Granny Rose'],['👨‍🔧','Handy Sam'],['🧑‍✈️','Captain Kai'],['👩‍🎨','Painter Mia'],['🧔','Fisher Tom'],['👮‍♀️','Officer Lily']];
 
+const FOGPTS={"dag":[[-3.8,-0.9],[8.1,-0.9],[20.0,-0.9],[31.9,-0.9],[43.8,-0.9],[55.6,-0.9],[67.5,-0.9],[79.4,-0.9],[91.2,-0.9],[103.1,-0.9],[2.2,1.8],[14.1,1.8],[25.9,1.8],[37.8,1.8],[49.7,1.8],[61.6,1.8],[73.4,1.8],[85.3,1.8],[97.2,1.8],[-3.8,4.5],[8.1,4.5],[20.0,4.5],[31.9,4.5],[43.8,4.5],[55.6,4.5],[67.5,4.5],[79.4,4.5],[91.2,4.5],[103.1,4.5],[2.2,7.3],[14.1,7.3],[25.9,7.3],[37.8,7.3],[49.7,7.3],[61.6,7.3],[73.4,7.3],[85.3,7.3],[97.2,7.3],[-3.8,10.0],[8.1,10.0],[20.0,10.0],[31.9,10.0],[43.8,10.0],[55.6,10.0],[67.5,10.0],[79.4,10.0],[91.2,10.0],[103.1,10.0],[2.2,12.7],[14.1,12.7],[25.9,12.7],[37.8,12.7],[49.7,12.7],[61.6,12.7],[73.4,12.7],[85.3,12.7],[97.2,12.7],[-3.8,15.5],[8.1,15.5],[20.0,15.5],[31.9,15.5],[43.8,15.5],[55.6,15.5],[67.5,15.5],[79.4,15.5],[91.2,15.5],[103.1,15.5],[2.2,18.2],[14.1,18.2],[25.9,18.2],[37.8,18.2],[49.7,18.2],[61.6,18.2],[73.4,18.2],[85.3,18.2],[97.2,18.2]],"koy":[[-3.8,20.9],[8.1,20.9],[20.0,20.9],[31.9,20.9],[43.8,20.9],[55.6,20.9],[67.5,20.9],[79.4,20.9],[91.2,20.9],[103.1,20.9],[2.2,23.7],[14.1,23.7],[25.9,23.7],[37.8,23.7],[49.7,23.7],[61.6,23.7],[73.4,23.7],[85.3,23.7],[97.2,23.7],[-3.8,26.4],[8.1,26.4],[20.0,26.4],[31.9,26.4],[43.8,26.4],[55.6,26.4],[67.5,26.4],[79.4,26.4],[91.2,26.4],[103.1,26.4],[2.2,29.1],[14.1,29.1],[25.9,29.1],[37.8,29.1],[49.7,29.1],[61.6,29.1],[73.4,29.1],[85.3,29.1],[97.2,29.1],[-3.8,31.9],[8.1,31.9],[20.0,31.9],[31.9,31.9],[43.8,31.9],[55.6,31.9],[67.5,31.9],[79.4,31.9],[91.2,31.9],[103.1,31.9],[2.2,34.6],[14.1,34.6],[25.9,34.6],[37.8,34.6],[49.7,34.6],[61.6,34.6],[73.4,34.6],[85.3,34.6],[97.2,34.6],[-3.8,37.3],[8.1,37.3],[20.0,37.3],[31.9,37.3],[43.8,37.3],[55.6,37.3],[67.5,37.3],[79.4,37.3],[91.2,37.3],[103.1,37.3]],"luna":[[2.2,40.1],[14.1,40.1],[25.9,40.1],[37.8,40.1],[-3.8,42.8],[8.1,42.8],[20.0,42.8],[31.9,42.8],[43.8,42.8],[2.2,45.5],[14.1,45.5],[25.9,45.5],[37.8,45.5],[-3.8,48.3],[8.1,48.3],[20.0,48.3],[31.9,48.3],[43.8,48.3],[2.2,51.0],[14.1,51.0],[25.9,51.0],[37.8,51.0],[-3.8,53.8],[8.1,53.8],[20.0,53.8],[31.9,53.8],[43.8,53.8],[2.2,56.5],[14.1,56.5],[25.9,56.5],[37.8,56.5]],"orman":[[49.7,40.1],[61.6,40.1],[73.4,40.1],[85.3,40.1],[97.2,40.1],[55.6,42.8],[67.5,42.8],[79.4,42.8],[91.2,42.8],[103.1,42.8],[49.7,45.5],[61.6,45.5],[73.4,45.5],[85.3,45.5],[97.2,45.5],[55.6,48.3],[67.5,48.3],[79.4,48.3],[91.2,48.3],[103.1,48.3],[49.7,51.0],[61.6,51.0],[73.4,51.0],[85.3,51.0],[97.2,51.0],[55.6,53.8],[67.5,53.8],[79.4,53.8],[91.2,53.8],[103.1,53.8],[49.7,56.5],[61.6,56.5],[73.4,56.5],[85.3,56.5],[97.2,56.5]],"sehir":[[-3.8,59.2],[8.1,59.2],[20.0,59.2],[31.9,59.2],[43.8,59.2],[55.6,59.2],[67.5,59.2],[79.4,59.2],[91.2,59.2],[103.1,59.2],[2.2,62.0],[14.1,62.0],[25.9,62.0],[37.8,62.0],[49.7,62.0],[61.6,62.0],[73.4,62.0],[85.3,62.0],[97.2,62.0],[-3.8,64.7],[8.1,64.7],[20.0,64.7],[31.9,64.7],[43.8,64.7],[55.6,64.7],[67.5,64.7],[79.4,64.7],[91.2,64.7],[103.1,64.7],[2.2,67.4],[14.1,67.4],[25.9,67.4],[37.8,67.4],[49.7,67.4],[61.6,67.4],[73.4,67.4],[85.3,67.4],[97.2,67.4],[-3.8,70.2],[8.1,70.2],[20.0,70.2],[31.9,70.2],[43.8,70.2],[55.6,70.2],[67.5,70.2],[79.4,70.2],[91.2,70.2],[103.1,70.2],[2.2,72.9],[14.1,72.9],[25.9,72.9],[37.8,72.9],[49.7,72.9],[61.6,72.9],[73.4,72.9],[85.3,72.9],[97.2,72.9]],"sahil":[[-3.8,75.6],[8.1,75.6],[20.0,75.6],[31.9,75.6],[43.8,75.6],[55.6,75.6],[67.5,75.6],[79.4,75.6],[91.2,75.6],[103.1,75.6],[2.2,78.4],[14.1,78.4],[25.9,78.4],[37.8,78.4],[49.7,78.4],[61.6,78.4],[73.4,78.4],[85.3,78.4],[97.2,78.4],[-3.8,81.1],[8.1,81.1],[20.0,81.1],[31.9,81.1],[43.8,81.1],[55.6,81.1],[67.5,81.1],[79.4,81.1],[91.2,81.1],[103.1,81.1],[2.2,83.8],[14.1,83.8],[25.9,83.8],[37.8,83.8],[49.7,83.8],[61.6,83.8],[73.4,83.8],[85.3,83.8],[97.2,83.8],[8.1,86.6],[20.0,86.6],[31.9,86.6],[43.8,86.6],[55.6,86.6],[67.5,86.6],[79.4,86.6],[91.2,86.6],[103.1,86.6],[14.1,89.3],[25.9,89.3],[37.8,89.3],[49.7,89.3],[61.6,89.3],[73.4,89.3],[85.3,89.3],[97.2,89.3],[20.0,92.0],[79.4,92.0]]};
 const AREAS = [
   {id:'sahil',n:'Beach',req:1,b:[
-    {id:'ev',req:1,pos:[82.05, 81.17],n:'Beach House',cost:[40, 120, 300]},
-    {id:'kafe',req:1,pos:[83.34, 73.98],n:'Harbor Cafe',cost:[40, 130, 340]},
-    {id:'iskele',req:2,pos:[82.51, 66.28],n:'Pier Hut',cost:[50, 150, 370]},
-    {id:'pazar',req:2,pos:[68.38, 74.42],n:'Fish Market',cost:[50, 160, 410]},
-    {id:'fener',req:3,pos:[72.80, 62.19],n:'Lighthouse',cost:[60, 180, 440]},
-    {id:'dondurma',req:3,pos:[50.84, 74.92],n:'Ice Cream Shop',cost:[60, 190, 480]},
-    {id:'sorf',req:4,pos:[60.91, 69.99],n:'Surf Club',cost:[70, 210, 520]},
-    {id:'bar',req:4,pos:[18.65, 80.60],n:'Beach Bar',cost:[70, 220, 550]},
-    {id:'tekne',req:5,pos:[30.28, 76.42],n:'Boat Repair',cost:[80, 240, 590]},
-    {id:'otel',req:5,pos:[40.56, 69.87],n:'Seaside Hotel',cost:[80, 250, 620]}]},
+    {id:'ev',req:1,pos:[50.0, 83.78],n:'Beach House',cost:[40, 120, 300]},
+    {id:'kafe',req:1,pos:[56.25, 88.47],n:'Harbor Cafe',cost:[40, 130, 340]},
+    {id:'iskele',req:2,pos:[37.5, 83.78],n:'Pier Hut',cost:[50, 150, 370]},
+    {id:'pazar',req:2,pos:[62.5, 83.78],n:'Fish Market',cost:[50, 160, 410]},
+    {id:'fener',req:3,pos:[43.75, 79.09],n:'Lighthouse',cost:[60, 180, 440]},
+    {id:'dondurma',req:3,pos:[56.25, 79.09],n:'Ice Cream Shop',cost:[60, 190, 480]},
+    {id:'sorf',req:4,pos:[31.25, 88.47],n:'Surf Club',cost:[70, 210, 520]},
+    {id:'bar',req:4,pos:[68.75, 88.47],n:'Beach Bar',cost:[70, 220, 550]},
+    {id:'tekne',req:5,pos:[31.25, 79.09],n:'Boat Repair',cost:[80, 240, 590]},
+    {id:'otel',req:5,pos:[68.75, 79.09],n:'Seaside Hotel',cost:[80, 250, 620]}]},
   {id:'sehir',n:'Town',req:6,b:[
-    {id:'cesme',req:6,pos:[40.32, 44.70],n:'Square Fountain',cost:[60, 190, 480]},
-    {id:'firin',req:6,pos:[61.06, 55.99],n:'Bakery',cost:[70, 210, 520]},
-    {id:'otel',req:7,pos:[50.10, 42.60],n:'Hotel',cost:[70, 220, 550]},
-    {id:'okul',req:7,pos:[33.66, 50.67],n:'School',cost:[80, 240, 590]},
-    {id:'belediye',req:8,pos:[39.63, 56.12],n:'Town Hall',cost:[80, 250, 620]},
-    {id:'kutuphane',req:8,pos:[38.11, 34.74],n:'Library',cost:[90, 260, 660]},
-    {id:'cicekci',req:9,pos:[67.95, 49.74],n:'Flower Shop',cost:[90, 280, 700]},
-    {id:'pastane',req:9,pos:[60.21, 44.45],n:'Pastry Shop',cost:[100, 290, 730]},
-    {id:'saat',req:10,pos:[50.46, 58.33],n:'Clock Tower',cost:[100, 310, 770]},
-    {id:'sinema',req:10,pos:[61.08, 34.09],n:'Cinema',cost:[110, 320, 800]}]},
+    {id:'cesme',req:6,pos:[50.0, 68.16],n:'Square Fountain',cost:[60, 190, 480]},
+    {id:'firin',req:6,pos:[37.5, 68.16],n:'Bakery',cost:[70, 210, 520]},
+    {id:'otel',req:7,pos:[62.5, 68.16],n:'Hotel',cost:[70, 220, 550]},
+    {id:'okul',req:7,pos:[43.75, 63.47],n:'School',cost:[80, 240, 590]},
+    {id:'belediye',req:8,pos:[56.25, 63.47],n:'Town Hall',cost:[80, 250, 620]},
+    {id:'kutuphane',req:8,pos:[43.75, 72.84],n:'Library',cost:[90, 260, 660]},
+    {id:'cicekci',req:9,pos:[56.25, 72.84],n:'Flower Shop',cost:[90, 280, 700]},
+    {id:'pastane',req:9,pos:[31.25, 63.47],n:'Pastry Shop',cost:[100, 290, 730]},
+    {id:'saat',req:10,pos:[68.75, 63.47],n:'Clock Tower',cost:[100, 310, 770]},
+    {id:'sinema',req:10,pos:[31.25, 72.84],n:'Cinema',cost:[110, 320, 800]}]},
   {id:'koy',n:'Village',req:11,b:[
-    {id:'ciftlik',req:11,pos:[21.55, 26.95],n:'Farmhouse',cost:[90, 260, 660]},
-    {id:'ahir',req:11,pos:[8.56, 25.85],n:'Barn',cost:[90, 280, 700]},
-    {id:'degirmen',req:12,pos:[12.81, 20.57],n:'Windmill',cost:[100, 290, 730]},
-    {id:'kumes',req:12,pos:[28.37, 23.11],n:'Chicken Coop',cost:[100, 310, 770]},
-    {id:'ari',req:13,pos:[5.08, 31.77],n:'Beehives',cost:[110, 320, 800]},
-    {id:'sera',req:13,pos:[16.38, 13.68],n:'Greenhouse',cost:[110, 340, 840]},
-    {id:'kuyu',req:14,pos:[27.47, 15.03],n:'Water Well',cost:[120, 350, 880]},
-    {id:'kahve',req:14,pos:[36.74, 25.91],n:'Village Cafe',cost:[120, 360, 910]},
-    {id:'mandira',req:15,pos:[35.62, 18.34],n:'Dairy',cost:[130, 380, 950]},
-    {id:'ambar',req:15,pos:[43.27, 21.71],n:'Granary',cost:[130, 390, 980]}]},
+    {id:'ciftlik',req:11,pos:[50.0, 30.66],n:'Farmhouse',cost:[90, 260, 660]},
+    {id:'ahir',req:11,pos:[43.75, 35.34],n:'Barn',cost:[90, 280, 700]},
+    {id:'degirmen',req:12,pos:[56.25, 35.34],n:'Windmill',cost:[100, 290, 730]},
+    {id:'kumes',req:12,pos:[37.5, 30.66],n:'Chicken Coop',cost:[100, 310, 770]},
+    {id:'ari',req:13,pos:[62.5, 30.66],n:'Beehives',cost:[110, 320, 800]},
+    {id:'sera',req:13,pos:[43.75, 25.97],n:'Greenhouse',cost:[110, 340, 840]},
+    {id:'kuyu',req:14,pos:[56.25, 25.97],n:'Water Well',cost:[120, 350, 880]},
+    {id:'kahve',req:14,pos:[31.25, 35.34],n:'Village Cafe',cost:[120, 360, 910]},
+    {id:'mandira',req:15,pos:[68.75, 35.34],n:'Dairy',cost:[130, 380, 950]},
+    {id:'ambar',req:15,pos:[31.25, 25.97],n:'Granary',cost:[130, 390, 980]}]},
   {id:'luna',n:'Funfair',req:16,b:[
-    {id:'dolap',req:16,pos:[23.61, 62.82],n:'Ferris Wheel',cost:[110, 340, 840]},
-    {id:'roller',req:16,pos:[21.41, 49.71],n:'Roller Coaster',cost:[120, 350, 880]},
-    {id:'sirk',req:17,pos:[17.79, 58.40],n:'Circus Tent',cost:[120, 360, 910]},
-    {id:'atli',req:17,pos:[15.44, 44.00],n:'Carousel',cost:[130, 380, 950]},
-    {id:'carpisan',req:18,pos:[20.68, 39.88],n:'Bumper Cars',cost:[130, 390, 980]},
-    {id:'pamuk',req:18,pos:[15.43, 74.08],n:'Cotton Candy',cost:[140, 410, 1020]},
-    {id:'atis',req:19,pos:[10.27, 48.05],n:'Shooting Gallery',cost:[140, 420, 1060]},
-    {id:'sihirbaz',req:19,pos:[9.11, 62.89],n:'Magic Tent',cost:[150, 440, 1090]},
-    {id:'korku',req:20,pos:[10.20, 54.00],n:'Ghost Train',cost:[150, 450, 1130]},
-    {id:'kale',req:20,pos:[9.87, 77.67],n:'Hilltop Castle',cost:[160, 470, 1160]}]},
+    {id:'dolap',req:16,pos:[31.25, 50.97],n:'Ferris Wheel',cost:[110, 340, 840]},
+    {id:'roller',req:16,pos:[25.0, 46.28],n:'Roller Coaster',cost:[120, 350, 880]},
+    {id:'sirk',req:17,pos:[37.5, 46.28],n:'Circus Tent',cost:[120, 360, 910]},
+    {id:'atli',req:17,pos:[18.75, 50.97],n:'Carousel',cost:[130, 380, 950]},
+    {id:'carpisan',req:18,pos:[43.75, 50.97],n:'Bumper Cars',cost:[130, 390, 980]},
+    {id:'pamuk',req:18,pos:[25.0, 55.66],n:'Cotton Candy',cost:[140, 410, 1020]},
+    {id:'atis',req:19,pos:[37.5, 55.66],n:'Shooting Gallery',cost:[140, 420, 1060]},
+    {id:'sihirbaz',req:19,pos:[12.5, 46.28],n:'Magic Tent',cost:[150, 440, 1090]},
+    {id:'korku',req:20,pos:[31.25, 41.59],n:'Ghost Train',cost:[150, 450, 1130]},
+    {id:'kale',req:20,pos:[12.5, 55.66],n:'Hilltop Castle',cost:[160, 470, 1160]}]},
   {id:'orman',n:'Forest',req:21,b:[
-    {id:'agacev',req:21,pos:[73.80, 33.25],n:'Treehouse',cost:[140, 410, 1020]},
-    {id:'oduncu',req:21,pos:[85.78, 35.52],n:'Lumber Cabin',cost:[140, 420, 1060]},
-    {id:'goliskele',req:22,pos:[80.22, 46.99],n:'Lake Pier',cost:[150, 440, 1090]},
-    {id:'kamp',req:22,pos:[89.74, 43.67],n:'Campsite',cost:[150, 450, 1130]},
-    {id:'mantar',req:23,pos:[89.61, 51.61],n:'Mushroom House',cost:[160, 470, 1160]},
-    {id:'bal',req:23,pos:[87.53, 22.04],n:'Honey Cabin',cost:[160, 480, 1200]},
-    {id:'bekci',req:24,pos:[81.36, 58.00],n:'Ranger Hut',cost:[160, 490, 1240]},
-    {id:'balikci',req:24,pos:[92.99, 60.15],n:'Fisher Hut',cost:[170, 510, 1270]},
-    {id:'kopru',req:25,pos:[92.70, 31.20],n:'Bridge House',cost:[170, 520, 1310]},
-    {id:'kule',req:25,pos:[92.21, 26.48],n:'Watchtower',cost:[180, 540, 1340]}]},
+    {id:'agacev',req:21,pos:[68.75, 50.97],n:'Treehouse',cost:[140, 410, 1020]},
+    {id:'oduncu',req:21,pos:[56.25, 50.97],n:'Lumber Cabin',cost:[140, 420, 1060]},
+    {id:'goliskele',req:22,pos:[62.5, 46.28],n:'Lake Pier',cost:[150, 440, 1090]},
+    {id:'kamp',req:22,pos:[62.5, 55.66],n:'Campsite',cost:[150, 450, 1130]},
+    {id:'mantar',req:23,pos:[75.0, 55.66],n:'Mushroom House',cost:[160, 470, 1160]},
+    {id:'bal',req:23,pos:[75.0, 43.16],n:'Honey Cabin',cost:[160, 480, 1200]},
+    {id:'bekci',req:24,pos:[50.0, 46.28],n:'Ranger Hut',cost:[160, 490, 1240]},
+    {id:'balikci',req:24,pos:[87.5, 52.53],n:'Fisher Hut',cost:[170, 510, 1270]},
+    {id:'kopru',req:25,pos:[50.0, 55.66],n:'Bridge House',cost:[170, 520, 1310]},
+    {id:'kule',req:25,pos:[87.5, 46.28],n:'Watchtower',cost:[180, 540, 1340]}]},
   {id:'dag',n:'Snowy Peak',req:26,b:[
-    {id:'dagevi',req:26,pos:[45.43, 12.78],n:'Mountain Chalet',cost:[160, 480, 1200]},
-    {id:'kayak',req:26,pos:[38.78, 8.81],n:'Ski Lodge',cost:[160, 490, 1240]},
-    {id:'teleferik',req:27,pos:[57.54, 15.83],n:'Cable Car',cost:[170, 510, 1270]},
-    {id:'cikolata',req:27,pos:[65.49, 23.28],n:'Hot Cocoa Hut',cost:[170, 520, 1310]},
-    {id:'paten',req:28,pos:[53.13, 9.94],n:'Ice Rink',cost:[180, 540, 1340]},
-    {id:'kizak',req:28,pos:[60.24, 29.59],n:'Sled Shop',cost:[180, 550, 1380]},
-    {id:'gozlem',req:29,pos:[60.64, 7.53],n:'Observatory',cost:[190, 570, 1420]},
-    {id:'kilise',req:29,pos:[73.60, 9.41],n:'Snowy Chapel',cost:[190, 580, 1450]},
-    {id:'kaplica',req:30,pos:[70.13, 16.25],n:'Hot Springs',cost:[200, 600, 1490]},
-    {id:'kale',req:30,pos:[84.54, 12.44],n:'Snow Castle',cost:[200, 610, 1520]}]},
+    {id:'dagevi',req:26,pos:[50.0, 15.03],n:'Mountain Chalet',cost:[160, 480, 1200]},
+    {id:'kayak',req:26,pos:[43.75, 10.34],n:'Ski Lodge',cost:[160, 490, 1240]},
+    {id:'teleferik',req:27,pos:[56.25, 10.34],n:'Cable Car',cost:[170, 510, 1270]},
+    {id:'cikolata',req:27,pos:[37.5, 15.03],n:'Hot Cocoa Hut',cost:[170, 520, 1310]},
+    {id:'paten',req:28,pos:[62.5, 15.03],n:'Ice Rink',cost:[180, 540, 1340]},
+    {id:'kizak',req:28,pos:[43.75, 19.72],n:'Sled Shop',cost:[180, 550, 1380]},
+    {id:'gozlem',req:29,pos:[56.25, 19.72],n:'Observatory',cost:[190, 570, 1420]},
+    {id:'kilise',req:29,pos:[31.25, 10.34],n:'Snowy Chapel',cost:[190, 580, 1450]},
+    {id:'kaplica',req:30,pos:[68.75, 10.34],n:'Hot Springs',cost:[200, 600, 1490]},
+    {id:'kale',req:30,pos:[50.0, 5.66],n:'Snow Castle',cost:[200, 610, 1520]}]},
 ];
 
 const SHOP = {
@@ -1040,7 +1042,7 @@ const FLYIMG = {'🪙':'coin_1','💎':'gem','⚡':'energy_1','✨':'xp'};
 const BIMG=(a,b,s)=>`<span class="bimg strip" style="background-image:url(a/bs_${a}_${b}.webp);background-position:${s*100/3}% 0"></span>`;
 const BUILDINGS = () => AREAS.flatMap(a=>a.b.map(b=>({...b,a:a.id})));
 const ALBUM_IMG = [true,true,true,true,true,true];   // Lezzet Durağı görseli henüz yok → emoji
-function assetList(){const l=['logo_cc','loading_bg','map_bg','fog','tile_a','tile_b','tile_fog','isl_big','gem','star','key','xp','pack'];
+function assetList(){const l=['logo_cc','loading_bg','map_bg','fog','tile_a','tile_b','tile_fog','mt_00','mt_01','mt_10','mt_11','mt_20','mt_21','mt_30','mt_31','gem','star','key','xp','pack'];
   Object.keys(CHAINS).filter(c=>HAS_IMG.has(c)&&STRIP_L[c.replace(/^g_/,'')]==null).forEach(c=>CHAINS[c].it.forEach((_,k)=>{ if(k<imgL(c)) l.push(`${c}_${k+1}`); }));
   Object.keys(STRIP_L).forEach(c=>l.push('ch_'+c));
   AREAS.forEach(a=>a.b.forEach(b=>l.push(`bs_${a.id}_${b.id}`)));
@@ -1232,8 +1234,8 @@ function renderTown(){
   const m=$('#map');
   // kilitli bölgelerin üstünde bulut kümesi (Travel Town gibi)
   const fogs=AREAS.filter(a=>Math.min(...a.b.map(b=>b.req))>S.lvl).map(a=>{ const xs=a.b.map(b=>b.pos[0]), ys=a.b.map(b=>b.pos[1]);
-    const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys), out=[]; let k=0;
-    a.b.forEach(b=>[[-3,-5],[3,-3],[0,0]].forEach(([dx,dy])=>{ k++; out.push(`<i class="afog" style="left:${b.pos[0]+dx}%;top:${b.pos[1]+dy}%;--d:${(k%5)*.4}s"></i>`); }));
+    const fp=FOGPTS[a.id]||[], x0=Math.min(...fp.map(p=>p[0])),x1=Math.max(...fp.map(p=>p[0])),y0=Math.min(...fp.map(p=>p[1])),y1=Math.max(...fp.map(p=>p[1])), out=[]; let k=0;
+    (FOGPTS[a.id]||[]).forEach(([fx,fy])=>{ k++; out.push(`<i class="afog${k%3?' st':''}" style="left:${fx}%;top:${fy}%;--d:${(k%5)*.4}s"></i>`); });
     const req=Math.min(...a.b.map(b=>b.req));
     return out.join('')+`<span class="alock" style="left:${(x0+x1)/2}%;top:${(y0+y1)/2}%">${IMG('ui_lock','ri')}<b>${a.n}</b><small>Level ${req}</small></span>`; }).join('');
   m.innerHTML=`<div class="bigmap" id="bigmap">${plots}${fogs}</div><div class="zoomctl"><button data-act="mapZoom" data-z="1.25">+</button><button data-act="mapZoom" data-z="0.8">−</button></div>`;
@@ -1241,12 +1243,12 @@ function renderTown(){
   mapInit(); upLayer();
   requestAnimationFrame(()=>{ if(MV.init){ mapApply(); return; }
     const op=all.filter(b=>b.req<=S.lvl), cx=op.reduce((s,b)=>s+b.pos[0],0)/op.length, cy=op.reduce((s,b)=>s+b.pos[1],0)/op.length;
-    MV.z=1; mapCenter(cx,cy); MV.init=1; });
+    MV.z=.62; mapCenter(cx,cy); MV.init=1; });
 }
 /* ---- harita: sürükle-kaydır + iki parmakla yakınlaş/uzaklaş ---- */
 const MV={x:0,y:0,z:1,init:0};
-function mapBase(){ const m=$('#map'); return Math.max(m.clientWidth*2.4, 900); }
-function mapLimits(){ const m=$('#map'), W=mapBase(), H=W*1536/1024, minZ=Math.max(m.clientWidth/W, m.clientHeight/H); return {W,H,minZ,maxZ:2.6}; }
+function mapBase(){ const m=$('#map'); return Math.max(m.clientWidth*4.2, 1500); }
+function mapLimits(){ const m=$('#map'), W=mapBase(), H=W*2, minZ=Math.max(m.clientWidth/W, m.clientHeight/H); return {W,H,minZ,maxZ:1.7}; }
 function mapApply(){ const m=$('#map'), bm=$('#bigmap'); if(!bm) return; const {W,H,minZ,maxZ}=mapLimits();
   MV.z=Math.min(maxZ,Math.max(minZ,MV.z)); const sw=W*MV.z, sh=H*MV.z;
   MV.x=Math.min(0,Math.max(m.clientWidth-sw,MV.x)); MV.y=Math.min(0,Math.max(m.clientHeight-sh,MV.y));
